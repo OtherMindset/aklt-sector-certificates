@@ -15,7 +15,7 @@ for d in (DATA, LOGS, STATE, ROOT + "/certs/logs"):
 LEANBIN = "/home/claude/leantc/lean-4.35.0-linux/bin"
 ENV = dict(os.environ, PATH=LEANBIN + ":" + os.environ["PATH"],
            LEAN_PATH=ROOT + "/.lake/build/lib/lean:" + ROOT + "/certs/build")
-BUDGET = 5100      # MB for concurrently running tasks (cgroup limit is 6 GiB; leaves room for other work)
+BUDGET = int(os.environ.get("ORCH_BUDGET", "5100"))      # MB for concurrently running tasks (cgroup limit is 6 GiB; leaves room for other work)
 WORKERS = 2
 
 # (label as in the paper's Appendix B, kind, types, n, k, run)

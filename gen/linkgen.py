@@ -92,7 +92,15 @@ with open(os.path.join(d, "Link.lean"), "w") as f:
     for c in range(K):
         f.write("import %s.K%d\n" % (mod, c))
     f.write("\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace %s\nopen PDCert PDCert.SoundS PDCert.Link\n\n" % mod)
-    f.write("/-! Sector %s %s: n = %d, k = %d. Data: `Bz`, `Cz` (lower triangles), `Y` (n × k, packed in `LU` between two salt digits).\n"
+    isblock = L.get("kind") == "block"
+    SN = "block_statement" if isblock else "sector_statement"
+    if isblock:
+        f.write("/-! Block test %s (parity types %s, q = %d/%d): n = %d, k = %d. Data: `Bz` = the Gram matrix `G`, `Cz` = `C` (lower\n"
+                "triangles), `Y = G V` (n × k, packed in `LU`), `V` an exact basis of the null space of `C - G`; `rho = 1`.\n"
+                "`tq = t2d * qn`, `tc = t2d * qd`, `kap = qd * t2n`, `t2d = %d`, `t2n = %d`, `g = %d`. -/\n\n"
+                % (L["label"], ",".join(L["types"]), qn, qd, n, k, t2d, t2n, g))
+    else:
+     f.write("/-! Sector %s %s: n = %d, k = %d. Data: `Bz`, `Cz` (lower triangles), `Y` (n × k, packed in `LU` between two salt digits).\n"
             "`tq = t2d * qn * rho` (qn = %d), `tc = t2d * qd` (qd = %d), `kap = qd * rho * t2n`, `t2d = %d`, `t2n = %d`, `g = %d`,\n"
             "`rho` (%d bits) = %d. -/\n\n" % (L["kind"], ",".join(L["types"]), n, k, qn, qd, t2d, t2n, g, rho.bit_length(), rho))
     f.write("noncomputable def lch0 : LChunk := ⟨0, M0, LB0, LC0, LU0, LVseg0⟩\n\n")
@@ -117,12 +125,17 @@ with open(os.path.join(d, "Link.lean"), "w") as f:
             "    + (%d : Int) * sumTo (fun l => Yd %d %d %d (catLU (lch0 :: lchs)) i l * Yd %d %d %d (catLU (lch0 :: lchs)) j l) %d) %d :=\n"
             % (tq, tc, kap, w, beta, k, w, beta, k, k, n))
     f.write("  posDef_link %d %s LV lch0 lchs lparams_ok lchunks_ok ladj_ok rfl llen_ok lV_ok (by rw [lM_eq]; exact Mat_posDef)\n\n" % (n, params))
-    f.write("/-- **Statement A(b) for this sector**, in integer form: some integer `n × k` matrix `Y` makes\n"
-            "`tq B - tc (rho C) + kap Y Yᵀ` positive definite (`tq = t2d qn rho`, `tc = t2d qd`); dividing by `qd rho t2d` gives\n"
-            "`q B - C + Y' Y'ᵀ ≻ 0` with `q = qn/qd`, `Y' = 2^J Y` (`t2n/t2d = 4^J`). -/\n")
-    f.write("theorem sector_statement : ∃ Y : Nat → Nat → Int, PosDefZ (fun i j => (%d : Int) * symOf Bz i j - (%d : Int) * symOf Cz i j\n"
-            "    + (%d : Int) * sumTo (fun l => Y i l * Y j l) %d) %d :=\n  ⟨_, sector_posDef⟩\n\n" % (tq, tc, kap, k, n))
-    f.write("#print axioms sector_statement\n\nend %s\n" % mod)
+    if isblock:
+        f.write("/-- **The block's rank-lift test**, in integer form: some integer `n × k` matrix `Y` makes\n"
+                "`tq G - tc C + kap Y Yᵀ` positive definite (`tq = t2d qn`, `tc = t2d qd`); dividing by `qd t2d` gives\n"
+                "`q G - C + Y' Y'ᵀ ≻ 0` with `q = qn/qd`, `Y' = 2^J Y` (`t2n/t2d = 4^J`). -/\n")
+    else:
+        f.write("/-- **Statement A(b) for this sector**, in integer form: some integer `n × k` matrix `Y` makes\n"
+                "`tq B - tc (rho C) + kap Y Yᵀ` positive definite (`tq = t2d qn rho`, `tc = t2d qd`); dividing by `qd rho t2d` gives\n"
+                "`q B - C + Y' Y'ᵀ ≻ 0` with `q = qn/qd`, `Y' = 2^J Y` (`t2n/t2d = 4^J`). -/\n")
+    f.write("theorem %s : ∃ Y : Nat → Nat → Int, PosDefZ (fun i j => (%d : Int) * symOf Bz i j - (%d : Int) * symOf Cz i j\n"
+            "    + (%d : Int) * sumTo (fun l => Y i l * Y j l) %d) %d :=\n  ⟨_, sector_posDef⟩\n\n" % (SN, tq, tc, kap, k, n))
+    f.write("#print axioms %s\n\nend %s\n" % (SN, mod))
 
 info = dict(pd=pd, n=n, k=k, K=K, w=w, beta=beta, J=L["J"], g=g, t2n=t2n, t2d=t2d, qn=qn, qd=qd, tq=tq, tc=tc, kap=kap, rho_bits=rho.bit_length(),
             sha256_link=hashlib.sha256(open(lj, "rb").read()).hexdigest(), sha256_M=hashlib.sha256(open(mj, "rb").read()).hexdigest())
