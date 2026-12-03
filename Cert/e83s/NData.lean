@@ -1,0 +1,14 @@
+import Cert.e83s.L0
+import PDCert.NullK
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace Cert.e83s
+
+/-- The link's `Bz` and `Cz` as flat lists of references to the row data (equal by `rfl`). -/
+noncomputable def nBz : List (List Int) := [LB0.getD 0 [], LB0.getD 1 [], LB0.getD 2 [], LB0.getD 3 [], LB0.getD 4 [], LB0.getD 5 [], LB0.getD 6 [], LB0.getD 7 [], LB0.getD 8 [], LB0.getD 9 [], LB0.getD 10 [], LB0.getD 11 [], LB0.getD 12 [], LB0.getD 13 [], LB0.getD 14 [], LB0.getD 15 [], LB0.getD 16 [], LB0.getD 17 [], LB0.getD 18 [], LB0.getD 19 [], LB0.getD 20 [], LB0.getD 21 [], LB0.getD 22 [], LB0.getD 23 [], LB0.getD 24 [], LB0.getD 25 [], LB0.getD 26 [], LB0.getD 27 [], LB0.getD 28 [], LB0.getD 29 [], LB0.getD 30 [], LB0.getD 31 [], LB0.getD 32 [], LB0.getD 33 [], LB0.getD 34 [], LB0.getD 35 [], LB0.getD 36 [], LB0.getD 37 [], LB0.getD 38 [], LB0.getD 39 [], LB0.getD 40 [], LB0.getD 41 [], LB0.getD 42 [], LB0.getD 43 [], LB0.getD 44 [], LB0.getD 45 [], LB0.getD 46 [], LB0.getD 47 [], LB0.getD 48 [], LB0.getD 49 [], LB0.getD 50 [], LB0.getD 51 [], LB0.getD 52 [], LB0.getD 53 [], LB0.getD 54 [], LB0.getD 55 [], LB0.getD 56 [], LB0.getD 57 [], LB0.getD 58 [], LB0.getD 59 [], LB0.getD 60 [], LB0.getD 61 [], LB0.getD 62 [], LB0.getD 63 [], LB0.getD 64 [], LB0.getD 65 [], LB0.getD 66 [], LB0.getD 67 [], LB0.getD 68 [], LB0.getD 69 [], LB0.getD 70 [], LB0.getD 71 [], LB0.getD 72 [], LB0.getD 73 [], LB0.getD 74 [], LB0.getD 75 [], LB0.getD 76 [], LB0.getD 77 [], LB0.getD 78 [], LB0.getD 79 [], LB0.getD 80 [], LB0.getD 81 [], LB0.getD 82 []]
+
+noncomputable def nCz : List (List Int) := [LC0.getD 0 [], LC0.getD 1 [], LC0.getD 2 [], LC0.getD 3 [], LC0.getD 4 [], LC0.getD 5 [], LC0.getD 6 [], LC0.getD 7 [], LC0.getD 8 [], LC0.getD 9 [], LC0.getD 10 [], LC0.getD 11 [], LC0.getD 12 [], LC0.getD 13 [], LC0.getD 14 [], LC0.getD 15 [], LC0.getD 16 [], LC0.getD 17 [], LC0.getD 18 [], LC0.getD 19 [], LC0.getD 20 [], LC0.getD 21 [], LC0.getD 22 [], LC0.getD 23 [], LC0.getD 24 [], LC0.getD 25 [], LC0.getD 26 [], LC0.getD 27 [], LC0.getD 28 [], LC0.getD 29 [], LC0.getD 30 [], LC0.getD 31 [], LC0.getD 32 [], LC0.getD 33 [], LC0.getD 34 [], LC0.getD 35 [], LC0.getD 36 [], LC0.getD 37 [], LC0.getD 38 [], LC0.getD 39 [], LC0.getD 40 [], LC0.getD 41 [], LC0.getD 42 [], LC0.getD 43 [], LC0.getD 44 [], LC0.getD 45 [], LC0.getD 46 [], LC0.getD 47 [], LC0.getD 48 [], LC0.getD 49 [], LC0.getD 50 [], LC0.getD 51 [], LC0.getD 52 [], LC0.getD 53 [], LC0.getD 54 [], LC0.getD 55 [], LC0.getD 56 [], LC0.getD 57 [], LC0.getD 58 [], LC0.getD 59 [], LC0.getD 60 [], LC0.getD 61 [], LC0.getD 62 [], LC0.getD 63 [], LC0.getD 64 [], LC0.getD 65 [], LC0.getD 66 [], LC0.getD 67 [], LC0.getD 68 [], LC0.getD 69 [], LC0.getD 70 [], LC0.getD 71 [], LC0.getD 72 [], LC0.getD 73 [], LC0.getD 74 [], LC0.getD 75 [], LC0.getD 76 [], LC0.getD 77 [], LC0.getD 78 [], LC0.getD 79 [], LC0.getD 80 [], LC0.getD 81 [], LC0.getD 82 []]
+
+end Cert.e83s

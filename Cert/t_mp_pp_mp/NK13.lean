@@ -1,0 +1,28 @@
+import Cert.t_mp_pp_mp.NData
+import Cert.t_mp_pp_mp.NV
+import Cert.t_mp_pp_mp.NCh
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace Cert.t_mp_pp_mp
+
+theorem t2_104 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 104 nvE nBz nCz nchs = true := by decide +kernel
+
+theorem t2_105 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 105 nvE nBz nCz nchs = true := by decide +kernel
+
+theorem t2_106 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 106 nvE nBz nCz nchs = true := by decide +kernel
+
+theorem t2_107 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 107 nvE nBz nCz nchs = true := by decide +kernel
+
+theorem t2_108 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 108 nvE nBz nCz nchs = true := by decide +kernel
+
+theorem t2_109 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 109 nvE nBz nCz nchs = true := by decide +kernel
+
+theorem t2_110 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 110 nvE nBz nCz nchs = true := by decide +kernel
+
+theorem t2_111 : PDCert.NullK.t2OK 13920712988460302645597622760491889783456638997360874198417515757306880 111 nvE nBz nCz nchs = true := by decide +kernel
+
+#print axioms t2_111
+
+end Cert.t_mp_pp_mp

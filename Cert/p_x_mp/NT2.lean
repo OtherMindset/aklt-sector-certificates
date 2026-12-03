@@ -1,0 +1,13 @@
+import Cert.p_x_mp.NData
+import Cert.p_x_mp.NS2
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace Cert.p_x_mp
+
+theorem t1_2 : PDCert.NullK.t1OK nBz nCz 488 64 nsg2 = true := by decide +kernel
+
+#print axioms t1_2
+
+end Cert.p_x_mp

@@ -1,0 +1,14 @@
+import Cert.e1438.NData
+import Cert.e1438.NV
+import Cert.e1438.NCh
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace Cert.e1438
+
+theorem t2_136 : PDCert.NullK.t2OK 104110248252589668206821230871836522128274054584167864549905112508884154420701415104378417081345808819367167891175390975151706368760737131658752193536000 136 nvE nBz nCz nchs = true := by decide +kernel
+
+#print axioms t2_136
+
+end Cert.e1438
