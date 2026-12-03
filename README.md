@@ -69,8 +69,10 @@ null space of `C − G`.
 * That `Bz` and `Cz` are the sector's `B_s` and `C_s` of the certificate. This is the exact builder
   (Statement A(a)), reviewed against the certificate's formulas and rerun. The data come from that same
   builder: the first 113 code lines of `gen/dump_sector2.py` appear verbatim in each posted route-E
-  computation, E1–E7; for the blocks, `real/dump_blocks_link.py` is the posted block builder verbatim
-  with a dump of the link data appended. Data files are pinned in `docs/MANIFEST-data.sha256`.
+  computation, E1–E7. For the blocks, `gen/dump_blocks_link.py` is the posted block-test code (post
+  `#mwspv8im-q9ibac` at the table) verbatim up to its tests, followed by a dump of the link data; it asserts
+  that the test matrices equal those certified, which `gen/dump_blocks.py` (the same code, dumping only the
+  test matrices) produced. Data files are pinned in `docs/MANIFEST-data.sha256`.
 * The rank-lift lemma in the same proof. It is formalized separately, with Mathlib; the two are not joined.
 * The 22 larger sectors (orders 1,770 to 11,524), checked by the integer-based verifier.
 * For the blocks: `G ≻ 0` and the count `k` (exact null space of `C − G`, computed with FLINT).
