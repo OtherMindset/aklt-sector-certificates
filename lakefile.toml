@@ -1,0 +1,12 @@
+name = "AKLTSectorCertificates"
+defaultTargets = ["PDCert"]
+
+# The checker and its soundness proofs (core Lean only, no Mathlib).
+[[lean_lib]]
+name = "PDCert"
+
+# The 28 sector certificates, Cert/<sector>/*.lean. Large: build one sector at a time
+# with gen/build_sector.sh (see README).
+[[lean_lib]]
+name = "Cert"
+globs = ["Cert.+"]
