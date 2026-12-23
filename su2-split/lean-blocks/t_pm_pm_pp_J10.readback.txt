@@ -1,0 +1,30 @@
+Readback of block t_pm_pm_pp_J10 ((pm,pm)|pp, spin 10): n = 24, k = 1. Statements as Lean 4.35.0 elaborated them.
+
+Cert.t_pm_pm_pp_J10.sector_statement : ∃ Y,
+  PDCert.PosDefZ
+    (fun i j =>
+      416440993010358672827284923487346088513096218336671458199620450035536617682805660417513668325383235277468671564701563900606825475042948526635008774144000 *
+            PDCert.SoundS.symOf Cert.t_pm_pm_pp_J10.Bz i j -
+          80 * PDCert.SoundS.symOf Cert.t_pm_pm_pp_J10.Cz i j +
+        2082204965051793364136424617436730442565481091683357290998102250177683088414028302087568341626916176387343357823507819503034127375214742633175043870720000 *
+          PDCert.sumTo (fun l => Y i l * Y j l) 1)
+    24
+'Cert.t_pm_pm_pp_J10.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.t_pm_pm_pp_J10.B_posDef : PDCert.PosDefZ (PDCert.SoundS.symOf Cert.t_pm_pm_pp_J10.Bz) 24
+'Cert.t_pm_pm_pp_J10.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.t_pm_pm_pp_J10.null_statement : (∀ (i : Nat),
+    i < 24 →
+      ∀ (m : Nat),
+        m < 1 →
+          PDCert.sumTo
+              (fun j =>
+                PDCert.NullP.vval j m Cert.t_pm_pm_pp_J10.nvE *
+                  (104110248252589668206821230871836522128274054584167864549905112508884154420701415104378417081345808819367167891175390975151706368760737131658752193536000 *
+                      PDCert.SoundS.symOf Cert.t_pm_pm_pp_J10.Bz i j -
+                    PDCert.SoundS.symOf Cert.t_pm_pm_pp_J10.Cz i j))
+              24 =
+            0) ∧
+  ∀ (c : Nat → Int),
+    (∀ (i : Nat), i < 24 → PDCert.sumTo (fun l => c l * PDCert.NullP.vval i l Cert.t_pm_pm_pp_J10.nvE) 1 = 0) →
+      ∀ (l : Nat), l < 1 → c l = 0
+'Cert.t_pm_pm_pp_J10.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
