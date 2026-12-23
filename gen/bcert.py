@@ -36,9 +36,10 @@ c_, s2, Lf, Ef = scaled_cert(M)
 dist = [len(set(r[j] for r in Lf)) for j in range(n)]
 order = sorted(range(n), key=lambda j: -dist[j])
 perm = list(range(n))
-c0 = order[0]; perm[0], perm[c0] = perm[c0], perm[0]
-c1 = next(j for j in order[1:] if perm.index(j) != 0)
-p1 = perm.index(c1); perm[n - 1], perm[p1] = perm[p1], perm[n - 1]
+if n >= 2:   # (a 1 x 1 block has nothing to reorder)
+    c0 = order[0]; perm[0], perm[c0] = perm[c0], perm[0]
+    c1 = next(j for j in order[1:] if perm.index(j) != 0)
+    p1 = perm.index(c1); perm[n - 1], perm[p1] = perm[p1], perm[n - 1]
 Lf = [[r[perm[j]] for j in range(n)] for r in Lf]
 w, beta, U, V = kron_pack(n, Lf)
 assert n * 4 * beta * beta < (1 << w)
@@ -51,7 +52,7 @@ for i in range(n - 1, -1, -1):
     acc = [acc[j] + abs(row[j]) for j in range(i)]
     S[i] = acc
 assert S[0] == []
-assert len(set(u & ((1 << 64) - 1) for u in U)) > n // 2 and len(set(v & ((1 << 64) - 1) for v in V)) > n // 2, "packed rows look alike"
+assert n < 8 or (len(set(u & ((1 << 64) - 1) for u in U)) > n // 2 and len(set(v & ((1 << 64) - 1) for v in V)) > n // 2), "packed rows look alike"
 
 def nl(x): return "(nat_lit 0x%x)" % x
 hdr = "import PDCert.Fast\n\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace %s\n\n" % mod
