@@ -83,7 +83,6 @@ def pd(A,lf=32):
     if not pd(g(r1,r1),lf): return False
     S=g(r2,r2)-g(r1,r2).transpose()*g(r1,r1).solve(g(r1,r2)); m=n-h
     return pd((S+S.transpose())/2,lf)
-import sys
 from fractions import Fraction
 from math import gcd
 from functools import reduce

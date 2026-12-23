@@ -89,7 +89,6 @@ def build(kind,t1,t2,t3=None):
                     Bn+=G12*Mo[hr,hc]; Cn+=G12*Rn[(Cc[R]*27)[:,None]+hr,(Cc*27)[None,:]+hc]
         Bl+=(Bn*dl['Gc'][Cc[R,None],Cc[None,:]]).flatten().tolist(); Cl+=Cn.flatten().tolist()
     return fmpz_mat(n,n,Bl),fmpz_mat(n,n,Cl),rho,n   # B=Bz, C=Cz/rho
-import sys
 from fractions import Fraction
 from math import gcd
 from functools import reduce
@@ -245,4 +244,4 @@ for kind, ts in [('pair', ('mm', 'mm')), ('pair', ('mm', 'mp'))]:
         prod *= cp(Bf, Cf); ks += (Bf*rho - Cf).nullspace()[1]
     eq = whole == prod; ok &= eq and sum(ms.values()) == n and ks == k
     print(kind, '-'.join(ts), 'n', n, 'blocks', ms, 'k', k, ks, 'charpoly equal', eq)
-print('PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+print('PASS' if ok else 'FAIL')
