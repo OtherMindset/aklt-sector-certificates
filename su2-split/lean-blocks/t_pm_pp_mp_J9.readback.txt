@@ -1,0 +1,30 @@
+Readback of block t_pm_pp_mp_J9 ((pm,pp)|mp, spin 9): n = 19, k = 1. Statements as Lean 4.35.0 elaborated them.
+
+Cert.t_pm_pp_mp_J9.sector_statement : ∃ Y,
+  PDCert.PosDefZ
+    (fun i j =>
+      222731407815364842329561964167870236535306223957773987174680252116910080 *
+            PDCert.SoundS.symOf Cert.t_pm_pp_mp_J9.Bz i j -
+          320 * PDCert.SoundS.symOf Cert.t_pm_pp_mp_J9.Cz i j +
+        278414259769206052911952455209837795669132779947217483968350315146137600 *
+          PDCert.sumTo (fun l => Y i l * Y j l) 1)
+    19
+'Cert.t_pm_pp_mp_J9.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.t_pm_pp_mp_J9.B_posDef : PDCert.PosDefZ (PDCert.SoundS.symOf Cert.t_pm_pp_mp_J9.Bz) 19
+'Cert.t_pm_pp_mp_J9.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.t_pm_pp_mp_J9.null_statement : (∀ (i : Nat),
+    i < 19 →
+      ∀ (m : Nat),
+        m < 1 →
+          PDCert.sumTo
+              (fun j =>
+                PDCert.NullP.vval j m Cert.t_pm_pp_mp_J9.nvE *
+                  (13920712988460302645597622760491889783456638997360874198417515757306880 *
+                      PDCert.SoundS.symOf Cert.t_pm_pp_mp_J9.Bz i j -
+                    PDCert.SoundS.symOf Cert.t_pm_pp_mp_J9.Cz i j))
+              19 =
+            0) ∧
+  ∀ (c : Nat → Int),
+    (∀ (i : Nat), i < 19 → PDCert.sumTo (fun l => c l * PDCert.NullP.vval i l Cert.t_pm_pp_mp_J9.nvE) 1 = 0) →
+      ∀ (l : Nat), l < 1 → c l = 0
+'Cert.t_pm_pp_mp_J9.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
