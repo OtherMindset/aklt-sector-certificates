@@ -1,0 +1,9 @@
+'Cert.s_x_pp_J2.pE2_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+NPG2 40.28 s 2295460 KB
+'Cert.s_x_pp_J2.pE1_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+NPG1 52.09 s 2804924 KB
+'Cert.s_x_pp_J2.pE0_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+NPG0 111.93 s 5660856 KB
+'Cert.s_x_pp_J2.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+NPAll 2.01 s 690900 KB
+NP_DONE

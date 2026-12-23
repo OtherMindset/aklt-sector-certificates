@@ -1,0 +1,11 @@
+block pair ('x', 'pp') J 9 n 5 k 0 rho bits 505 Bz bits 58 Cz bits 551 V bits 0 max nnz/col 0
+scale J 0 M bits 69 gcd bits 500
+sha256 s_x_pp_J9_M.json 877e599ab46202c0bf849a43cd781e6f8a71be888afa71c6e3b3ed26d2a13cb5
+sha256 s_x_pp_J9_link.json 8c177ac4aa0b3c7e4989999db2dc9086d6402a858f78e048aac05cf464189d8c
+DUMP_OK
+name=s_x_pp_J9 n=5 c=2^0 s2=50 w=25 bits(L)<=10 chunks=1 bounds=[0, 5] gen=0.0s total_lean_bytes=1540
+ sizes: {'C0.lean': 273, 'D0.lean': 876, 'V.lean': 391}
+wrote /home/claude/lean7-sectors/certs/Cert/s_x_pp_J9/All.lean chunks 1
+LINKGEN_OK {"pd": "s_x_pp_J9", "n": 5, "k": 0, "K": 1, "w": 9, "beta": 7, "J": 0, "g": 181422695468948080175460205749466
+BCERT_OK {"pd": "s_x_pp_J9", "n": 5, "K": 1, "c": 1, "s2": 38, "w": 25, "beta": 1024, "gen_s": 0.0}
+TIMES dump 49 gen 0 build 0

@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pdcert import synth, float_chol_cert, scaled_cert, lit, to_fmpz
 from kron import kron_pack
 
-ROOT = "/home/claude/lean7-sectors"
+ROOT = os.environ.get("CERT_ROOT", "/home/claude/lean7-sectors")
 
 def nl(x):
     return "(nat_lit 0x%x)" % x

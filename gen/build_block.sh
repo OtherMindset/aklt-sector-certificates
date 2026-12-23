@@ -8,8 +8,8 @@ R="$1"; S="$2"; D="$R/Cert/$S"; OUT="$R/build"
 lake build PDCert >/dev/null
 export LEAN_PATH="$(lake env printenv LEAN_PATH):$OUT"
 mkdir -p "$OUT/Cert/$S"
-cnt() { ls "$D"/$1[0-9]*.lean 2>/dev/null | wc -l; }
-K=$(cnt C); KB=$(cnt BC); G=$(cnt NPG)
+cnt() { (ls "$D"/$1[0-9]*.lean 2>/dev/null || true) | wc -l; }
+K=$(cnt C); KB=$(cnt BC); G=$( (ls "$D"/NPE[0-9]*.lean 2>/dev/null || true) | wc -l)
 mods="V"
 for ((k=0; k<K; k++)); do mods="$mods D$k"; done
 for ((k=0; k<K; k++)); do mods="$mods C$k"; done
@@ -22,7 +22,11 @@ for ((k=0; k<KB; k++)); do mods="$mods BC$k"; done
 mods="$mods BAll"
 if [ -f "$D/NPAll.lean" ]; then
   mods="$mods NPData"
-  for ((g=0; g<G; g++)); do mods="$mods NPG$g"; done
+  for ((g=0; g<G; g++)); do
+    mods="$mods NPE$g"
+    for f in $(ls "$D"/NPG${g}P*.lean | sed 's|.*/||; s|\.lean||' | sort -t P -k3 -n); do mods="$mods $f"; done
+    mods="$mods NPG$g"
+  done
   mods="$mods NPAll"
 fi
 for m in $mods; do

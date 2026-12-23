@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pdcert import scaled_cert
 from kron import kron_pack
 
-ROOT = "/home/claude/lean7-sectors"
+ROOT = os.environ.get("CERT_ROOT", "/home/claude/lean7-sectors")
 pd, lj = sys.argv[1], sys.argv[2]
 t0 = time.time()
 d = os.path.join(ROOT, "certs", "Cert", pd)

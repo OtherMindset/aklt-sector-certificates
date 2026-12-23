@@ -1,0 +1,13 @@
+block triple ('pp', 'x', 'pp') J 7 n 601 k 51 rho bits 505 Bz bits 119 Cz bits 618 V bits 1 max nnz/col 2
+lift: cond(G) 6.68e+10, Y scale 2^-17, Y bits 40
+scale J 17 M bits 585 gcd bits 39
+sha256 t_pp_x_pp_J7_M.json ba3e62c557002882b4d117e0bf171cdfc71bc2eec03325d619af074df3948977
+sha256 t_pp_x_pp_J7_link.json 94b2ffd38aedd91ad6e021d9584eb92c98b7edd9a99096f934ac2043f0432460
+DUMP_OK
+name=t_pp_x_pp_J7 n=601 c=2^0 s2=464 w=134 bits(L)<=61 chunks=20 bounds=[0, 40, 80, 120, 160, 200, 240, 280, 319, 354, 386, 415, 442, 468, 492, 515, 537, 558, 579, 599, 601] gen=4.1s total_lean_bytes=56876111
+ sizes: {'C0.lean': 6721, 'C1.lean': 19588, 'C10.lean': 129106, 'C11.lean': 138104, 'C12.lean': 146600, 'C13.lean': 154591, 'C14.lean': 162114, 'C15.lean': 169334, 'C16.lean': 176148, 'C17.lean': 182746, 'C18.lean': 189008, 'C19.lean': 97928, 'C2.lean': 32459, 'C3.lean': 45329, 'C4.lean': 58201, 'C5.lean': 71073, 'C6.lean': 83937, 'C7.lean': 96636, 'C8.lean': 108531, 'C9.lean': 119299, 'D0.lean': 943930, 'D1.lean': 1213242, 'D10.lean': 2541341, 'D11.lean': 2500733, 'D12.lean': 2540826, 'D13.lean': 2421109, 'D14.lean': 2384853, 'D15.lean': 2395713, 'D16.lean': 2382195, 'D17.lean': 2419295, 'D18.lean': 2399001, 'D19.lean': 245311, 'D2.lean': 1486898, 'D3.lean': 1761873, 'D4.lean': 2020401, 'D5.lean': 2284685, 'D6.lean': 2565150, 'D7.lean': 2769022, 'D8.lean': 2679299, 'D9.lean': 2633936, 'V.lean': 12099845}
+wrote /home/claude/lean7-sectors/certs/Cert/t_pp_x_pp_J7/All.lean chunks 20
+LINKGEN_OK {"pd": "t_pp_x_pp_J7", "n": 601, "k": 51, "K": 20, "w": 86, "beta": 595887108806, "J": 17, "g": 275188285440,
+BCERT_OK {"pd": "t_pp_x_pp_J7", "n": 601, "K": 20, "c": 1, "s2": 8, "w": 124, "beta": 72057594037927936, "gen_s": 3.2}
+NULLP_OK {"pd": "t_pp_x_pp_J7", "n": 601, "k": 51, "groups": 2, "parts": 4, "group_sizes": [50, 1], "chunks": [[0, 109], [109, 45], [154, 34], [188, 29], [217, 26], [243, 23], [266, 21], [287, 20], [3
+GEN_TIMES dump 39 gen 9

@@ -2,7 +2,7 @@
 """Emit certs/Cert/NAME/All.lean: the final theorem PosDefZ (symOf M) n for a chunked certificate
 built with PDCert.Fast.chunkOKS, from the chunk theorems C<k>.lean (parsed)."""
 import sys, os, re, glob
-ROOT = "/home/claude/lean7-sectors"
+ROOT = os.environ.get("CERT_ROOT", "/home/claude/lean7-sectors")
 name = sys.argv[1]
 d = os.path.join(ROOT, "certs", "Cert", name)
 mod = "Cert.%s" % name

@@ -11,7 +11,7 @@ import sys, os, re, glob, json, hashlib
 sys.set_int_max_str_digits(0)
 from flint import fmpz_mat
 
-ROOT = "/home/claude/lean7-sectors"
+ROOT = os.environ.get("CERT_ROOT", "/home/claude/lean7-sectors")
 pd, lj, mj = sys.argv[1], sys.argv[2], sys.argv[3]
 d = os.path.join(ROOT, "certs", "Cert", pd)
 mod = "Cert.%s" % pd
@@ -46,7 +46,7 @@ assert bounds[0] == 0 and all(bounds[c] < bounds[c + 1] for c in range(K))
 
 # packing of Y
 # k + 2 digits per row: salts beta+i+1 (lowest) and beta-i-1 (highest) around Y_i + beta
-beta = max(1 + max(abs(v) for r in Y for v in r), n + 2)
+beta = max(1 + max((abs(v) for r in Y for v in r), default=0), n + 2)
 kk = k + 2
 w = 1
 while not (kk * 4 * beta * beta < (1 << w)):
