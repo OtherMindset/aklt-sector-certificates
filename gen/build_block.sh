@@ -20,7 +20,11 @@ mods="$mods Link BV"
 for ((k=0; k<KB; k++)); do mods="$mods BD$k"; done
 for ((k=0; k<KB; k++)); do mods="$mods BC$k"; done
 mods="$mods BAll"
-if [ -f "$D/NPAll.lean" ]; then
+if [ -f "$D/NZAll.lean" ]; then
+  mods="$mods NZData"
+  for f in $(ls "$D"/NZC*.lean | sed 's|.*/||; s|\.lean||' | sort -t C -k2 -n); do mods="$mods $f"; done
+  mods="$mods NZAll"
+elif [ -f "$D/NPAll.lean" ]; then
   mods="$mods NPData"
   for ((g=0; g<G; g++)); do
     mods="$mods NPE$g"
@@ -34,6 +38,6 @@ for m in $mods; do
   out=$(/usr/bin/time -f "%M" lean --root="$R" -o "$OUT/Cert/$S/$m.olean" "$D/$m.lean" 2>&1) || { echo "$out" | tail -30; echo "FAILED: $D/$m.lean"; exit 1; }
   t1=$(date +%s.%N)
   printf "%-8s %7.1fs %6d MB\n" "$m" "$(echo "$t1 - $t0" | bc)" "$(( $(echo "$out" | tail -1) / 1024 ))"
-  case "$m" in All|Link|BAll|NPAll) echo "$out" | grep -E "axioms" || true ;; esac
+  case "$m" in All|Link|BAll|NPAll|NZAll) echo "$out" | grep -E "axioms" || true ;; esac
 done
 echo "built $S"
