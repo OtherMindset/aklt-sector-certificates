@@ -1,0 +1,14 @@
+Readback of block t_pp_pp_mp_J12 ((pp,pp)|mp, spin 12): n = 1, k = 0. Statements as Lean 4.35.0 elaborated them.
+
+Cert.t_pp_pp_mp_J12.sector_statement : ∃ Y,
+  PDCert.PosDefZ
+    (fun i j =>
+      13920712988460302645597622760491889783456638997360874198417515757306880 *
+            PDCert.SoundS.symOf Cert.t_pp_pp_mp_J12.Bz i j -
+          20 * PDCert.SoundS.symOf Cert.t_pp_pp_mp_J12.Cz i j +
+        278414259769206052911952455209837795669132779947217483968350315146137600 *
+          PDCert.sumTo (fun l => Y i l * Y j l) 0)
+    1
+'Cert.t_pp_pp_mp_J12.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.t_pp_pp_mp_J12.B_posDef : PDCert.PosDefZ (PDCert.SoundS.symOf Cert.t_pp_pp_mp_J12.Bz) 1
+'Cert.t_pp_pp_mp_J12.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
