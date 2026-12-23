@@ -1,0 +1,14 @@
+Readback of block s_x_x_J8 (x-x, spin 8): n = 7, k = 0. Statements as Lean 4.35.0 elaborated them.
+
+Cert.s_x_x_J8.sector_statement : ∃ Y,
+  PDCert.PosDefZ
+    (fun i j =>
+      9980526074323515341226440633026884312874863829409863838026943992069326204825889747790050970723415820212833273004958511253253713138054931890522757262189032687741378619048131584000 *
+            PDCert.SoundS.symOf Cert.s_x_x_J8.Bz i j -
+          1600 * PDCert.SoundS.symOf Cert.s_x_x_J8.Cz i j +
+        325894728957502541754332755364143161236730247490934329404961436475733100565743338703348603125662557394704759934855788122555223286140569204588498196316376577558902158989326745600000 *
+          PDCert.sumTo (fun l => Y i l * Y j l) 0)
+    7
+'Cert.s_x_x_J8.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.s_x_x_J8.B_posDef : PDCert.PosDefZ (PDCert.SoundS.symOf Cert.s_x_x_J8.Bz) 7
+'Cert.s_x_x_J8.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
