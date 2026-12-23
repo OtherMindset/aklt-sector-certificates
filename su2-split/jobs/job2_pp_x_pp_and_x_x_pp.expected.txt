@@ -1,0 +1,2 @@
+(pp,x)|pp n=10494 blocks=14 sum_m=10494 k=980 sum_k=980 q=1/20 PASS
+(x,x)|pp n=9662 blocks=13 sum_m=9662 k=914 sum_k=914 q=1/20 PASS

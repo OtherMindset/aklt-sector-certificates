@@ -1,0 +1,15 @@
+x-pp n=1770 blocks=11 sum_m=1770 k=170 sum_k=170 q=49/1600 PASS
+x-x n=1780 blocks=10 sum_m=1780 k=162 sum_k=162 q=49/1600 PASS
+pp-pp n=1894 blocks=12 sum_m=1894 k=177 sum_k=177 q=49/1600 PASS
+(mm,x)|pp n=1770 blocks=11 sum_m=1770 k=170 sum_k=170 q=1/20 PASS
+(mm,x)|x n=1780 blocks=10 sum_m=1780 k=162 sum_k=162 q=1/20 PASS
+(mm,pp)|pp n=1894 blocks=12 sum_m=1894 k=177 sum_k=177 q=1/20 PASS
+(pm,pm)|mp n=1931 blocks=11 sum_m=1931 k=196 sum_k=196 q=1/20 PASS
+(pm,x)|mp n=2374 blocks=11 sum_m=2374 k=242 sum_k=242 q=1/20 PASS
+(pm,pp)|mp n=2547 blocks=12 sum_m=2547 k=256 sum_k=256 q=1/20 PASS
+(x,x)|mp n=2926 blocks=11 sum_m=2926 k=300 sum_k=300 q=1/20 PASS
+(pp,x)|mp n=3122 blocks=12 sum_m=3122 k=314 sum_k=314 q=1/20 PASS
+(pp,pp)|mp n=3389 blocks=13 sum_m=3389 k=344 sum_k=344 q=1/20 PASS
+(pm,pm)|pm n=5616 blocks=12 sum_m=5616 k=459 sum_k=459 q=1/20 PASS
+(pm,pm)|x n=6350 blocks=12 sum_m=6350 k=564 sum_k=564 q=1/20 PASS
+(pm,pm)|pp n=6454 blocks=13 sum_m=6454 k=607 sum_k=607 q=1/20 PASS

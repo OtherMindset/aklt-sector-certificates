@@ -1,0 +1,262 @@
+{
+ "sector": "(x,x)|pp",
+ "kind": "triple",
+ "types": [
+  "x",
+  "x",
+  "pp"
+ ],
+ "n": 9662,
+ "k": 914,
+ "q": "1/20",
+ "blocks": [
+  {
+   "m": 469,
+   "k": 52,
+   "k_exp": 52,
+   "sym": true,
+   "bits": 132,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 0,
+   "m_exp": 469,
+   "float_top": 0.04072840564924567,
+   "seconds": 11.3
+  },
+  {
+   "m": 1266,
+   "k": 127,
+   "k_exp": 127,
+   "sym": true,
+   "bits": 135,
+   "prec": 384,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 1,
+   "m_exp": 1266,
+   "float_top": 0.041407807160989754,
+   "seconds": 126.3
+  },
+  {
+   "m": 1756,
+   "k": 180,
+   "k_exp": 180,
+   "sym": true,
+   "bits": 135,
+   "prec": 384,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 2,
+   "m_exp": 1756,
+   "float_top": 0.04183519163712549,
+   "seconds": 285.0
+  },
+  {
+   "m": 1840,
+   "k": 178,
+   "k_exp": 178,
+   "sym": true,
+   "bits": 128,
+   "prec": 384,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 3,
+   "m_exp": 1840,
+   "float_top": 0.042684362733511116,
+   "seconds": 322.4
+  },
+  {
+   "m": 1612,
+   "k": 154,
+   "k_exp": 154,
+   "sym": true,
+   "bits": 129,
+   "prec": 384,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 4,
+   "m_exp": 1612,
+   "float_top": 0.043186953715897286,
+   "seconds": 268.2
+  },
+  {
+   "m": 1199,
+   "k": 106,
+   "k_exp": 106,
+   "sym": true,
+   "bits": 119,
+   "prec": 384,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 5,
+   "m_exp": 1199,
+   "float_top": 0.044054119143707916,
+   "seconds": 134.1
+  },
+  {
+   "m": 775,
+   "k": 66,
+   "k_exp": 66,
+   "sym": true,
+   "bits": 113,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 6,
+   "m_exp": 775,
+   "float_top": 0.04456546667105991,
+   "seconds": 43.9
+  },
+  {
+   "m": 428,
+   "k": 32,
+   "k_exp": 32,
+   "sym": true,
+   "bits": 109,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 7,
+   "m_exp": 428,
+   "float_top": 0.04519753294653517,
+   "seconds": 12.7
+  },
+  {
+   "m": 204,
+   "k": 14,
+   "k_exp": 14,
+   "sym": true,
+   "bits": 99,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 8,
+   "m_exp": 204,
+   "float_top": 0.04573763950430963,
+   "seconds": 2.4
+  },
+  {
+   "m": 80,
+   "k": 4,
+   "k_exp": 4,
+   "sym": true,
+   "bits": 93,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 9,
+   "m_exp": 80,
+   "float_top": 0.04640465752739389,
+   "seconds": 0.1
+  },
+  {
+   "m": 26,
+   "k": 1,
+   "k_exp": 1,
+   "sym": true,
+   "bits": 86,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 10,
+   "m_exp": 26,
+   "float_top": 0.033836010462493564,
+   "seconds": 0.0
+  },
+  {
+   "m": 6,
+   "k": 0,
+   "k_exp": 0,
+   "sym": true,
+   "bits": 75,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 11,
+   "m_exp": 6,
+   "float_top": 0.024903364556461395,
+   "seconds": 0.0
+  },
+  {
+   "m": 1,
+   "k": 0,
+   "k_exp": 0,
+   "sym": true,
+   "bits": 71,
+   "prec": 192,
+   "B_posdef": true,
+   "lift_pass": true,
+   "J": 12,
+   "m_exp": 1,
+   "float_top": 0.0002648780949535744,
+   "seconds": 0.0
+  }
+ ],
+ "log": [
+  [
+   44.4,
+   "factor dims X=324 Y=234, terms=81, rho bits=505"
+  ],
+  [
+   45.5,
+   "J=0 m=469"
+  ],
+  [
+   65.2,
+   "J=1 m=1266"
+  ],
+  [
+   209.8,
+   "J=2 m=1756"
+  ],
+  [
+   513.9,
+   "J=3 m=1840"
+  ],
+  [
+   854.0,
+   "J=4 m=1612"
+  ],
+  [
+   1129.4,
+   "J=5 m=1199"
+  ],
+  [
+   1267.1,
+   "J=6 m=775"
+  ],
+  [
+   1312.2,
+   "J=7 m=428"
+  ],
+  [
+   1325.4,
+   "J=8 m=204"
+  ],
+  [
+   1328.0,
+   "J=9 m=80"
+  ],
+  [
+   1328.2,
+   "J=10 m=26"
+  ],
+  [
+   1328.2,
+   "J=11 m=6"
+  ],
+  [
+   1328.2,
+   "J=12 m=1"
+  ]
+ ],
+ "rho_bits": 505,
+ "split_seconds": 121.7,
+ "sum_m": 9662,
+ "sum_k": 914,
+ "all_pass": true,
+ "seconds": 1328.3,
+ "peak_rss_MB": 4113,
+ "max_float_top": 0.04640465752739389
+}

@@ -1,0 +1,3 @@
+(pm,pp)|pp n=8600 blocks=14 sum_m=8600 k=803 sum_k=803 q=1/20 PASS
+(pm,x)|pp n=7892 blocks=13 sum_m=7892 k=744 sum_k=744 q=1/20 PASS
+(pm,x)|x n=7788 blocks=12 sum_m=7788 k=694 sum_k=694 q=1/20 PASS
