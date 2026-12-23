@@ -1,0 +1,57 @@
+{
+ "block": "s_x_x_J7",
+ "sector": "x-x",
+ "kind": "pair",
+ "types": [
+  "x",
+  "x"
+ ],
+ "spin": 7,
+ "n": 28,
+ "k": 1,
+ "code_commit": "428c8d9a889cf34a4678271ef7a7b48160e978fd",
+ "started": "2026-12-23T10:12:10-0500",
+ "rho_bits": 586,
+ "link_code_sha256": {
+  "su2split.py": "6a42278cfd6588e309730e07995758fcb3685dcf54e0e45493b6a75aaa8d83fd",
+  "builder.py": "73d75297c412d730e8a2f95dd3460c214a27918dc558f3c0b6cf371dc78db0b3"
+ },
+ "dump_sha256": {
+  "s_x_x_J7_M.json": "806a78aa25b867bfc5fe291e49aca60d943f1c42503bd7ca4c0bf48657a97acd",
+  "s_x_x_J7_link.json": "de506e1f8b8a00129b79ec42c291811a2f0c089c5040103f1d3ef17f31fb14f1"
+ },
+ "ok": true,
+ "modules": 19,
+ "build_seconds": 5.3,
+ "peak_mb": 501,
+ "wall_seconds": 50.1,
+ "axioms": {
+  "Mat_posDef": "'Cert.s_x_x_J7.Mat_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "sector_statement": "'Cert.s_x_x_J7.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "B_posDef": "'Cert.s_x_x_J7.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "null_statement": "'Cert.s_x_x_J7.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ },
+ "finished": "2026-12-23T10:13:00-0500",
+ "slowest": [
+  [
+   "L0",
+   0.51
+  ],
+  [
+   "K0",
+   0.42
+  ],
+  [
+   "D0",
+   0.39
+  ],
+  [
+   "C0",
+   0.38
+  ],
+  [
+   "NAll",
+   0.36
+  ]
+ ]
+}
