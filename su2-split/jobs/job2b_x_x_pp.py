@@ -1,4 +1,4 @@
-# job1_pp_pp_pp_and_x_x_x: certify the listed kagome sectors of doi:10.5281/zenodo.23070704 by the SU(2) highest-weight split
+# job2b_x_x_pp: certify the listed kagome sectors of doi:10.5281/zenodo.23070704 by the SU(2) highest-weight split
 # (Long Table aklt-gaps, attempt #mxzjazmh-7z61w7; same functions as certify_sectors_src.py in data post #mxzhc3cw-i5q583,
 # with the printed precision field left out). Exact integer blocks, exact null spaces, Arb ball arithmetic.
 # Exact rebuild (from paper formulas only) of sector forms B,C and rank-lift test q*B-C+YY^T > 0 (ball arithmetic, prec 192).
@@ -306,7 +306,7 @@ def certify_block(BJ, CJ, rho, qn, qd, k_exp):
     ctx.prec = 192
     return res
 
-SECTORS = [('triple', ('pp', 'pp', 'pp')), ('triple', ('x', 'x', 'x'))]
+SECTORS = [('triple', ('x', 'x', 'pp'))]
 for kind, ts in SECTORS:
     n, k, mexp, kexp = expected(kind, *ts); qn, qd = (49, 1600) if kind == 'pair' else (1, 20)
     name = '-'.join(ts) if kind == 'pair' else '(%s,%s)|%s' % ts

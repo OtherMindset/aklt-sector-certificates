@@ -43,7 +43,7 @@ Python 3.12 with numpy and python-flint 0.9.0. For example:
 ```sh
 python3 -I test_split_small.py                 # about 15 s
 python3 -I jobs/job5_the_28_smaller_sectors.py # about 10 min, 1 GB
-python3 -I jobs/job1_pp_pp_pp_and_x_x_x.py     # about 1 h, 5 GB
+python3 -I jobs/job1a_pp_pp_pp.py              # about 30 min, 5 GB
 ```
 
 ## What this does not establish

@@ -1,0 +1,1 @@
+(x,x)|x n=9568 blocks=12 sum_m=9568 k=856 sum_k=856 q=1/20 PASS
