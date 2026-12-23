@@ -1,0 +1,58 @@
+{
+ "block": "t_pp_x_pp_J0",
+ "sector": "(pp,x)|pp",
+ "kind": "triple",
+ "types": [
+  "pp",
+  "x",
+  "pp"
+ ],
+ "spin": 0,
+ "n": 432,
+ "k": 36,
+ "code_commit": "428c8d9a889cf34a4678271ef7a7b48160e978fd",
+ "started": "2026-12-23T12:27:21-0500",
+ "rho_bits": 505,
+ "link_code_sha256": {
+  "su2split.py": "6a42278cfd6588e309730e07995758fcb3685dcf54e0e45493b6a75aaa8d83fd",
+  "builder.py": "73d75297c412d730e8a2f95dd3460c214a27918dc558f3c0b6cf371dc78db0b3"
+ },
+ "dump_sha256": {
+  "t_pp_x_pp_J0_M.json": "21da0335d2c8726050c266d55169c7592413feea28c0d9586854c2f5b88d9588",
+  "t_pp_x_pp_J0_link.json": "724de717b45da42c3418a4fa782692dec8bd0afc44335c296a7fbe2487659640"
+ },
+ "ok": true,
+ "modules": 91,
+ "build_seconds": 299.9,
+ "peak_mb": 1762,
+ "wall_seconds": 344.6,
+ "axioms": {
+  "Mat_posDef": "'Cert.t_pp_x_pp_J0.Mat_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "sector_statement": "'Cert.t_pp_x_pp_J0.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "B_posDef": "'Cert.t_pp_x_pp_J0.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "null_statement": "'Cert.t_pp_x_pp_J0.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ },
+ "finished": "2026-12-23T12:33:06-0500",
+ "slowest": [
+  [
+   "BV",
+   12.58
+  ],
+  [
+   "L9",
+   7.99
+  ],
+  [
+   "V",
+   7.62
+  ],
+  [
+   "L8",
+   7.59
+  ],
+  [
+   "L7",
+   7.58
+  ]
+ ]
+}
