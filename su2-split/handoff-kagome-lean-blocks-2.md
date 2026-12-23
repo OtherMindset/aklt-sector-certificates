@@ -71,18 +71,47 @@ Three checkers were written and proved. All three give the same matrix-form stat
 | x-pp J=9 | 5 | 0 | 3 s | none |
 | (pp,x)\|pp J=7 (a 384-bit block in Arb) | 601 | 51 | 510 s, 2.07 GB | 63 s, 1.33 GB |
 
+## The largest block, measured: (x,x)|x J=3 (n = 1,925, k = 181)
+
+**Generation.** The dump took 80 s, and generation 228 s, with a 4.8 GB peak. The certificate has 168 chunks
+with entries of at most 64 bits, so the normalized lift holds at full size. The block's Lean source is 1.7 GB.
+
+**Modules built, one at a time** (the rest of the block was not built):
+
+| Module | What it is | Time | Peak |
+|---|---|---|---|
+| `V` | test certificate data, 131 MB | 520 s | 0.97 GB |
+| `BV` | B certificate data, 250 MB | 952 s | 1.32 GB |
+| `C150`, `C166` | late test-matrix chunks | 21 s each | 5.04, 5.22 GB |
+| `BC150` | late B chunk | 13 s | 3.23 GB |
+| `K150` | link chunk | 5 s | 1.40 GB |
+| `L0`–`L167` | all 168 link rows | 1,124 s in all | ≤ 0.83 GB |
+| `NS0`–`NS43` | null segments, 44 modules | 289 s in all | ≤ 0.90 GB |
+| `NT10` | null T1 chunk | 4.5 s | 1.12 GB |
+| `NK0` | 8 keys | 32 s | 0.95 GB |
+
+The big data modules (`V`, `BV`, `All`) are slow because each packed integer has up to 67,000 hex digits and
+reading such literals costs more than linear time.
+
+**Estimates for this block:**
+- Positive-definiteness side: about 2.5 hours (168 chunks each of D, C, L, K, BD and BC, plus V, BV and All).
+- Null side: about 21 minutes.
+- Peak memory: 5.2 GB, set by the late test-matrix chunks. The other module types stay at or below 3.2 GB.
+
 ## The full run
 
-- **Cost.** About 61 to 95 CPU hours for the positive-definiteness side: the 28-sector rate (1.5e-6 s per m³)
-  and the measured n = 601 rate (2.35e-6 s per m³, Σ m³ = 1.46e11). Add 8 to 12 hours for the null side.
-  Peak memory was 2.07 GB at n = 601; the largest blocks are untested.
-- **Memory.** The largest modules are expected to need 7 to 9 GB, so use a machine with at least 16 GB. This
-  cloud container has 7 GB, and it stops background jobs once the session's reply ends.
-- **Orchestration.** `gen/orch.py`, `orch_b.py` and `orch_n.py` are the 28-sector schedulers (markers, memory
-  budget, two workers). A block scheduler on the same pattern still has to be written: list the 266 blocks with
-  `expected()` and run them in increasing size.
-- **Model.** The checker is written and proved. Running and watching the build can be done by Sonnet. Opus is only
-  needed if a module fails in a way that needs a new proof.
+- **Memory.** A 7 GB machine can run the whole build with one module at a time (peak 5.2 GB). A 16 GB machine
+  allows two or three workers if they are scheduled by memory: one late C-chunk alongside smaller modules.
+- **Cost.** About 50 to 95 CPU hours for the positive-definiteness side. That range covers the 28-sector rate,
+  the n = 601 rate, and the largest block's 2.5 hours scaled by Σ m³ (about 20 largest-block equivalents). The
+  null side adds about 5 to 10 hours.
+- **Disk.** The largest block has 1.7 GB of source, and its oleans already reach 1 GB with a fifth of its modules
+  built. Plan on about 100 GB in all, or delete each block's sources and oleans once its statements are recorded.
+- **Orchestration.** A block scheduler on the pattern of `gen/orch.py` (markers, memory budget) still has to be
+  written: list the 266 blocks with `expected()`, generate with `gen_block.sh`, build with `gen/build_block.sh`, and
+  record the `#print axioms` lines and a readback of each block's statements.
+- **Model.** The checkers are written and proved. Running and watching the build can be done by Sonnet. Opus is
+  only needed if a module fails in a way that needs a new proof.
 - **Outcome.** This route ends in Lean proofs: 266 blocks × (`sector_statement`, `B_posDef`, `null_statement`).
   Joining the blocks to the sector statement stays on paper (the reduction lemma), as before.
 
