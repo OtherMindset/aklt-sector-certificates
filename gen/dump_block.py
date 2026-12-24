@@ -6,7 +6,7 @@ The block (B_J, rho C_J) comes from split_iter in su2-split/su2split.py, the cod
 SHA-256 is recorded). The null basis V is FLINT's exact nullspace of rho B_J - C_J with each column divided
 by its gcd; it keeps a pivot row per column (a row where only that column is nonzero), listed as "piv".
 Writes M (g*M = t2d*(qn*rho*Bz - qd*Cz) + qd*rho*t2n*Y*Y^T) and the link data; Y is the normalized lift
-sqrt(2) Bz V (V^T Bz V)^(-1/2), rounded to integers at scale 2^s (t2d = 4^s), not Bz V.
+Bz V R with R R^T = 2 (V^T Bz V)^(-1) (R from a 256-bit Cholesky factor), rounded to integers at scale 2^s, not Bz V.
 """
 import sys, os, json, math, hashlib
 from functools import reduce
@@ -48,24 +48,32 @@ bits = lambda A: max(abs(int(A[i, j])).bit_length() for i in range(A.nrows()) fo
 print("block", kind, ts, "J", J, "n", n, "k", k, "rho bits", rho.bit_length(), "Bz bits", bits(Bz), "Cz bits", bits(Cz),
       "V bits", bits(V) if k else 0, "max nnz/col", max((sum(1 for v in c if v) for c in cols), default=0), flush=True)
 if k:
-    # Normalized rank-lift: Y ~ sqrt(2) B V G^{-1/2} (G = V^T B V), rounded to integers at scale 2^s, so that
-    # Y Y^T ~ 2 B V G^{-1} V^T B whatever the conditioning of V. (The raw Y = B V of dump_sector2.py makes the
-    # test matrix ill-conditioned here: cond(G) reaches 1e9 for FLINT's RREF basis.) Any integer Y is valid.
+    # Normalized rank-lift: Y Y^T ~ 2 B V G^{-1} V^T B (G = V^T B V) whatever the conditioning of V. (The raw
+    # Y = B V of dump_sector2.py makes the test matrix ill-conditioned here.) Any integer Y is valid.
     BV = Bz * V
     G = V.transpose() * BV
-    bvb = max(abs(int(BV[i, j])).bit_length() for i in range(n) for j in range(k))
-    BVf = np.array([[math.ldexp(float(int(BV[i, j]) >> max(0, bvb - 900)), max(0, bvb - 900)) for j in range(k)] for i in range(n)])
-    gb = max(abs(int(G[i, j])).bit_length() for i in range(k) for j in range(k))
-    Gf = np.array([[float(int(G[i, j])) for j in range(k)] for i in range(k)])
-    wg, Ug = np.linalg.eigh(Gf)
-    assert wg[0] > 0, "G not positive definite in floating point"
-    Yf = BVf @ (Ug @ np.diag(wg ** -0.5) @ Ug.T) * math.sqrt(2.0)
-    s = 40 - int(math.ceil(math.log2(np.abs(Yf).max())))
-    Yi = [[int(round(math.ldexp(Yf[i, l], s))) for l in range(k)] for i in range(n)]
+    # R with R R^T = 2 G^{-1}: R = sqrt(2) L^{-T}, L the Cholesky factor of G, in 256-bit arithmetic (cond(G)
+    # reaches 4e14, beyond a double-precision G^{-1/2}); then Y = B V R by exact integer products, rounded to 40 bits.
+    import mpmath as mp
+    mp.mp.prec = 256
+    Lc = mp.cholesky(mp.matrix([[int(G[i, j]) for j in range(k)] for i in range(k)]))
+    R = mp.inverse(Lc).T * mp.sqrt(2)
+    rmax = max(abs(R[i, j]) for i in range(k) for j in range(k))
+    p = 100 - int(mp.floor(mp.log(rmax, 2)))
+    Rint = fmpz_mat(k, k, [int(mp.nint(R[i, j] * mp.mpf(2) ** p)) for i in range(k) for j in range(k)])
+    Yx = BV * Rint
+    t = max(abs(int(Yx[i, j])).bit_length() for i in range(n) for j in range(k)) - 40
+    if t > 0:
+        half = 1 << (t - 1)
+        Yi = [[(int(Yx[i, l]) + half) >> t for l in range(k)] for i in range(n)]
+    else:
+        Yi = [[int(Yx[i, l]) << (-t) for l in range(k)] for i in range(n)]
+    s = p - t
     Ym = fmpz_mat(n, k, [v for r in Yi for v in r])
+    print("lift: 256-bit Cholesky of G (k %d), R scale 2^%d, Y scale 2^%d, Y bits %d" %
+          (k, p, s, max(abs(v) for r in Yi for v in r).bit_length()), flush=True)
     Js = -s
     t2n, t2d = (4 ** Js, 1) if Js >= 0 else (1, 4 ** (-Js))
-    print("lift: cond(G) %.3g, Y scale 2^%d, Y bits %d" % (wg[-1] / wg[0], s, max(abs(v) for r in Yi for v in r).bit_length()), flush=True)
     M = (Bz * (qn * rho) - Cz * qd) * t2d + (Ym * Ym.transpose()) * (qd * rho * t2n)
 else:
     Yi = None; Js = 0; t2n, t2d = 1, 1
@@ -77,7 +85,7 @@ print("scale J", Js, "M bits", max(abs(v) for row in Ml for v in row).bit_length
 json.dump({"n": n, "k": k, "J": Js, "M": Ml}, open(out, "w"))
 link = {"kind": kind, "types": list(ts), "spin": J, "sector_n": n_s, "sector_k": k_s, "n": n, "k": k, "qn": qn, "qd": qd,
         "rho": rho, "J": Js, "t2n": t2n, "t2d": t2d, "g": g, "code_sha256": code_sha,
-        "formula": "g*M = t2d*(qn*rho*Bz - qd*Cz) + qd*rho*t2n*Y*Y^T; B = Bz, C = Cz/rho, Y ~ 2^s sqrt(2) Bz V (V^T Bz V)^(-1/2) rounded (V integer basis of ker(rho*Bz - Cz))",
+        "formula": "g*M = t2d*(qn*rho*Bz - qd*Cz) + qd*rho*t2n*Y*Y^T; B = Bz, C = Cz/rho, Y ~ 2^s Bz V R, R R^T = 2 (V^T Bz V)^(-1), rounded (V integer basis of ker(rho*Bz - Cz))",
         "Bz_lower": [[int(Bz[i, j]) for j in range(i + 1)] for i in range(n)],
         "Cz_lower": [[int(Cz[i, j]) for j in range(i + 1)] for i in range(n)],
         "Y": Yi if k else [[] for i in range(n)],
