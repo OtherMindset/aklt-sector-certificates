@@ -38,7 +38,7 @@ Progress is in `$CERT_ROOT/orch_blocks.log` and `$CERT_ROOT/orch_blocks.status.j
    `lean-4.35.0-linux.tar.zst` from GitHub's leanprover/lean4 releases if `releases.lean-lang.org` is blocked. With
    the tarball, run `elan toolchain link leanprover/lean4:v4.35.0 <dir>`. Then build the checkers with
    `lake build PDCert`, which takes about 10 s.
-3. **Install the Python side:** `pip install python-flint==0.9.0 numpy` (the generators run with `python3 -I`).
+3. **Install the Python side:** `pip install python-flint==0.9.0 numpy mpmath` (the generators run with `python3 -I`).
 4. **Start the run:** `CERT_ROOT=<work dir> python3 gen/orch_blocks.py --lanes 2 --budget-mb <memory − 1 GB>`.
 
 ## Resources (measured)
