@@ -45,6 +45,10 @@ Progress is in `$CERT_ROOT/orch_blocks.log` and `$CERT_ROOT/orch_blocks.status.j
 
 - **Memory.** The peak per block is about 600 MB + 2.5 MB × n, reaching 5.2 GB at n = 1,925. Blocks run in
   increasing size, and a second lane starts only while both estimates fit in the budget.
+- **Assembly modules.** `All`, `BAll`, `Link` and `NAll` check the whole block at once, so their memory grows about
+  as n²: 0.9 GB at n = 601 and 4.2 GB at n = 1,416, extrapolated to about 7.3 GB at n = 1,925. On a machine with
+  8 GB of RAM, add swap first:
+  `fallocate -l 6G swapfile; chmod 600 swapfile; mkswap swapfile; swapon swapfile`.
 - **Disk.** Each block's files are deleted after it is recorded. The largest block needs about 4 GB while it runs.
 - **Time.** Roughly 55 to 105 CPU hours for all 266 blocks. The largest block takes about 2.5 hours.
 
