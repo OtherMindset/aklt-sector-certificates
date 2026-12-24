@@ -1,0 +1,30 @@
+Readback of block t_x_x_x_J1 ((x,x)|x, spin 1): n = 1416, k = 144. Statements as Lean 4.35.0 elaborated them.
+
+Cert.t_x_x_x_J1.sector_statement : ∃ Y,
+  PDCert.PosDefZ
+    (fun i j =>
+      203684205598439088596457972102589475772956404681833955878100897797333187853589586689592876953539098371690474959284867576597014553837855752867811372697735360974313849368329216000 *
+            PDCert.SoundS.symOf Cert.t_x_x_x_J1.Bz i j -
+          20 * PDCert.SoundS.symOf Cert.t_x_x_x_J1.Cz i j +
+        1093521252196294992712291914523877694198290099177772657248437898284730597308239638797447887587503173704671802731044297236468690599962027181665885071042050835809290848846055301101649920000 *
+          PDCert.sumTo (fun l => Y i l * Y j l) 144)
+    1416
+'Cert.t_x_x_x_J1.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.t_x_x_x_J1.B_posDef : PDCert.PosDefZ (PDCert.SoundS.symOf Cert.t_x_x_x_J1.Bz) 1416
+'Cert.t_x_x_x_J1.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.t_x_x_x_J1.null_statement : (∀ (i : Nat),
+    i < 1416 →
+      ∀ (m : Nat),
+        m < 144 →
+          PDCert.sumTo
+              (fun j =>
+                PDCert.NullP.vval j m Cert.t_x_x_x_J1.nvE *
+                  (203684205598439088596457972102589475772956404681833955878100897797333187853589586689592876953539098371690474959284867576597014553837855752867811372697735360974313849368329216000 *
+                      PDCert.SoundS.symOf Cert.t_x_x_x_J1.Bz i j -
+                    PDCert.SoundS.symOf Cert.t_x_x_x_J1.Cz i j))
+              1416 =
+            0) ∧
+  ∀ (c : Nat → Int),
+    (∀ (i : Nat), i < 1416 → PDCert.sumTo (fun l => c l * PDCert.NullP.vval i l Cert.t_x_x_x_J1.nvE) 144 = 0) →
+      ∀ (l : Nat), l < 144 → c l = 0
+'Cert.t_x_x_x_J1.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
