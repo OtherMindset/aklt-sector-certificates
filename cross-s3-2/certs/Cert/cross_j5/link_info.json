@@ -1,0 +1,20 @@
+{
+ "pd": "cross_j5",
+ "n": 22,
+ "k": 0,
+ "K": 1,
+ "w": 13,
+ "beta": 24,
+ "J": 0,
+ "g": 1,
+ "t2n": 1,
+ "t2d": 1,
+ "qn": 1,
+ "qd": 5,
+ "tq": 1,
+ "tc": 5,
+ "kap": 5,
+ "rho_bits": 1,
+ "sha256_link": "540e0519610eeac1211d40498ca505b27fcc97cfe8ef72caac7297d5421d1112",
+ "sha256_M": "dd7b2a6b57ce49bbb176c487a637e3708947e2146e0aa8bbc98b2d3777024c46"
+}
