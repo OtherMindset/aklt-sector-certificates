@@ -1,0 +1,27 @@
+@SplitJoin.Cross.cross_gap : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [FiniteDimensional ℝ V]
+  (e f t : Module.End ℝ V) (B C : LinearMap.BilinForm ℝ V) (hw : (s : Fin 7) → Fin (SplitJoin.Cross.nJ s) → V),
+  SplitLemma.SplitHyp e f t B C (fun s => ↑s) hw →
+    ∀ (g : Fin 7 → ℝ),
+      (∀ (s : Fin 7), 0 < g s) →
+        (∀ (s : Fin 7),
+            SplitLemma.gram B hw s =
+              g s • SplitJoin.toMat (PDCert.SoundS.symOf (SplitJoin.Cross.BzJ s)) (SplitJoin.Cross.nJ s)) →
+          (∀ (s : Fin 7),
+              SplitLemma.gram C hw s =
+                g s • SplitJoin.toMat (PDCert.SoundS.symOf (SplitJoin.Cross.CzJ s)) (SplitJoin.Cross.nJ s)) →
+            ∀ (V₀ : Submodule ℝ V),
+              (∀ (s : Fin 7) (a : Fin (SplitJoin.Cross.nJ s)), ∀ r ≤ 2 * ↑s, (f ^ r) (hw s a) ∈ V₀) →
+                Module.finrank ℝ ↥V₀ = 8192 →
+                  ∀ {n : ℕ} (b : Module.Basis (Fin n) ℝ ↥V₀),
+                    (SplitLemma.gramIn B b).PosDef ∧
+                      Module.finrank ℝ ↥(RankLift.eig1 (SplitLemma.gramIn B b) (SplitLemma.gramIn C b)) = 256 ∧
+                        ∀ (lam : ℝ) (x : Fin n → ℝ),
+                          x ≠ 0 →
+                            (SplitLemma.gramIn C b).mulVec x = lam • (SplitLemma.gramIn B b).mulVec x →
+                              lam ≠ 1 → lam < 1 / 5
+'SplitJoin.Cross.cross_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitJoin.Cross.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitJoin.block_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitJoin.posDef_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitJoin.indep_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitJoin.lift_real' depends on axioms: [propext, Classical.choice, Quot.sound]

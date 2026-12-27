@@ -77,34 +77,63 @@ results with times and dump hashes in `lean-blocks/<block>.json`, the SHA-256 of
    `≥ k` lies in `{x : Cx = Bx}`, then every generalized eigenvalue `λ ≠ 1` of `Cx = λBx` satisfies `λ < q`
    (`rankLift_b`: and the eigenvalue 1 has multiplicity exactly `k`). It needs no `0 ≤ C ≤ B`, so it applies to the
    indefinite `C_J`. The three statements above are its hypotheses for `(B_J, C_J)`, `q = 1/5`, after the bridge
-   from `PosDefZ` to real positive definiteness (below).
+   from `PosDefZ` to real positive definiteness (`join/SplitJoin/Bridge.lean`).
 2. So in every block all pencil eigenvalues other than 1 are `< 1/5`, and eigenvalue 1 has multiplicity exactly
    `k_J`; `Σ (2J+1) k_J = 14 + 3·28 + 5·20 + 7·7 + 9·1 = 256 = rank E∧F` of the paper's Table I.
 3. By SU(2) equivariance, the spectrum of the 4096 × 4096 problem is the union of the blocks' spectra (block `J`
    with multiplicity `2J+1`), so every cosine `σ ∈ (0, 1)` is `< 1/5`: `η < 1/5 < 1/3`.
 
+Steps 1–3, with the bridge from `PosDefZ`, are now one Lean theorem (next section), given the SU(2) hypotheses.
+
 In floating point only (exploration, not part of the proof): the largest pencil eigenvalue below 1 is
 `0.1997384500`, in spin 1; the other blocks reach `0.1971, 0.1981, 0.1952, 0.1884, 0.1725, 0.0118`
 (`J = 0, 2, 3, 4, 5, 6`). #mwsho9jl-gqcfud brackets `η ∈ (0.1997384499, 0.19973845]` by Arb inertia counts.
+
+## The join in one Lean theorem (Mathlib)
+
+`join/SplitJoin/CrossJoin.lean`, theorem `SplitJoin.Cross.cross_gap` (Lean 4.35.0, Mathlib `56a00585`), imports the
+seven blocks' modules and proves, with only `[propext, Classical.choice, Quot.sound]` (`join/axioms.txt`):
+
+> For any finite-dimensional real space with linear maps `e, f, t` and symmetric bilinear forms `B, C` satisfying
+> `SplitLemma.SplitHyp` (`[e,f] = t`, `[t,f] = −2f`, `e` and `f` adjoint for both forms, spins `J = 0, …, 6`
+> distinct, and `n_J` vectors `hw` of spin `J` with `e·hw = 0`, `t·hw = 2J·hw`), whose Gram blocks on the `hw` are
+> `g_J > 0` times the certified matrices `symOf Bz_J`, `symOf Cz_J`, and for any subspace `V₀` that contains every
+> `f^r hw` (`r ≤ 2J`) and has dimension `Σ (2J+1) n_J = 8192`: in every basis of `V₀`, `B` is positive definite,
+> the solutions of `Cx = Bx` form a space of dimension `Σ (2J+1) k_J = 256`, and every other generalized eigenvalue
+> of `Cx = λBx` is below `1/5`.
+
+It uses:
+
+- `join/SplitJoin/Bridge.lean`: `posDef_real` (a symmetric integer matrix positive on nonzero integer vectors is
+  positive definite over ℝ: rational vectors by clearing denominators, real semidefiniteness by density of ℚⁿ,
+  definiteness because a real kernel vector makes the determinant vanish, and the determinant is rational);
+  `indep_real` (the null statement's integer independence gives real independence, through the Gram determinant
+  `det VᵀV ≠ 0` over ℚ); `lift_real` (`tq B − tc C + kap YYᵀ` gives `(tq/tc) B − C + Y′Y′ᵀ ≻ 0` with
+  `Y′ = √(kap/tc) Y`); `block_real`, which turns one block's three statements into the real hypotheses.
+- `split-lemma/SplitLemma/Full.lean` (`full_of_blocks`): the splitting lemma on the whole space, all weights,
+  vectors `f^r hw` with scaling `∏_{i<r} (i+1)(2J−i)`, joined to the rank-lift lemma (`RankLift.lean`, the code of
+  #mwu3rduh-zzy00b).
+
+The factor `g_J` is there because `gen/dump_cross.py` divides each block by the gcd of its entries
+(`gcd_removed` in `data/cross_blocks.json`: 384, 320, 32, 32, 32, 32, 152192): with `hw` the columns of `N_J`, the
+Gram blocks are `g_J` times the stored matrices.
+
+Build: `SPLIT_LEMMA_DIR=<built split-lemma> python3 gen/build_join.py` (checks the block sources' hashes, builds the
+427 block modules, about 30 minutes on one core, then the join in seconds, and checks the axioms).
 
 ## What stays outside Lean
 
 - **The Pomata–Wei criterion and its reduction**: `H ≥ γ₀ H̃`, the squaring argument, properties 1–3 of Sec. II
   (from their earlier paper), the reduction to `H_L ⊗ H_C ⊗ H_R`, `z = 3`, and that every overlapping pair is of
   this one type (a single shared square). Taken from arXiv:1911.01410.
-- **The construction of the matrices**: that `Bz`, `Cz` are the cross-lattice Grams in the highest-weight bases
-  (cluster reading of the figure, Gram weights, bond and free-qubit assignment). Supported by: the dimensions of
-  Table I, the multiplicity 256 = rank E∧F, and the floating-point `η = 0.1997384500` agreeing with the paper to all
-  10 printed digits. Exact, in Python (`gen/dump_cross.py`, `gen/test_cross.py`).
-- **The SU(2) reduction**: the exact equivariance checks and the highest-weight bases are verified in Python, and
-  that the blocks carry the whole spectrum is representation theory (`h_J = C(12, 6−J) − C(12, 5−J)` and
-  `B_J ≻ 0`, which makes each `N_J` injective).
-- **The bridge from `PosDefZ` to real positive definiteness**: for a symmetric rational matrix, `xᵀAx > 0` on
-  nonzero integer vectors gives it on rational vectors by scaling, semidefiniteness on real vectors by density, and
-  definiteness because a real null vector of a semidefinite rational matrix gives a rational one (its kernel has a
-  rational basis). Likewise integer independence of `V`'s columns gives real independence. Prose, not Lean.
-- **The rank-lift lemma** is kernel-checked separately (Mathlib, #mwu3rduh-zzy00b); it is not joined to these
-  files in one Lean proof, and neither is the pencil-to-principal-angles identity.
+- **That the cross lattice's forms satisfy the join's hypotheses**: that `Bz`, `Cz` are `1/g_J` times the
+  cross-lattice Grams in the highest-weight bases (cluster reading of the figure, Gram weights, bond and free-qubit
+  assignment), that `S±` of the 12 label qubits are adjoint for `Gb`, `Gbp` and intertwined by `X`, and that the
+  columns of `N_J` are highest-weight vectors of spin `J`. Exact, in Python (`gen/dump_cross.py`,
+  `gen/test_cross.py`); supported by the dimensions of Table I, the multiplicity 256 = rank E∧F, and the
+  floating-point `η = 0.1997384500` agreeing with the paper to all 10 printed digits.
+- **The pencil-to-principal-angles identity**: that the generalized eigenvalues of `(C, B)` on
+  `ran E′ ⊕ ran F′` are `±σ`, `σ` the cosines of the principal angles, so that `η` is the largest eigenvalue below 1.
 - **No check yet by a model of another family** that the Lean statements say what is claimed.
 
 ## Reproduce
@@ -127,4 +156,6 @@ In floating point only (exploration, not part of the proof): the largest pencil 
 - `gen/rebuild_cross.py`: recompiles the committed Lean sources and checks their hashes and axioms.
 - `data/cross_j<J>_link.json.xz`: the block data (`Bz`, `Cz`, `Y`, `V`, pivots, constants); `data/cross_blocks.json`.
 - `lean-blocks/`: results, readbacks, source hashes. `certs/Cert/cross_j<J>/`: the generated Lean sources.
+- `join/`: the Mathlib join (`SplitJoin/Bridge.lean`, `SplitJoin/CrossJoin.lean`, `Axioms.lean`, `axioms.txt`);
+  `gen/build_join.py` builds it.
 - `HANDOFF.md`: state and next steps.

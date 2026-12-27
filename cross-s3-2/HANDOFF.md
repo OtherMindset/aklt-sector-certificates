@@ -28,9 +28,11 @@ split between what is kernel-checked and what is not.
    checked from the repository, e.g. with `gen/rebuild_cross.py`).
 2. **A cross-family rerun of `gen/test_cross.py`** (or of `gen/dump_cross.py` against `data/SHA256SUMS`), which ties the
    Lean data to the cross-lattice construction.
-3. **Joining the pieces in one Lean proof** (Mathlib): the PosDefZ-to-real bridge, the rank-lift lemma applied to the
-   seven blocks, and the pencil-to-principal-angles identity. The SU(2) reduction and the Pomata–Wei criterion
-   would still be outside.
+3. **Done (27 Dec): the pieces joined in one Lean proof** (Mathlib, `join/`, `SplitJoin.Cross.cross_gap`, standard
+   axioms only): the PosDefZ-to-real bridge, the full-space splitting lemma and the rank-lift lemma applied to the
+   seven blocks. Still outside: that the cross forms satisfy `SplitHyp` with these Gram blocks (Python), the
+   pencil-to-principal-angles identity, and the Pomata–Wei criterion. The join needs the 427 block modules, so it
+   is too large for the table's runner; `gen/build_join.py` rebuilds it from a clone.
 4. Optional: a sharper threshold (the float margin in spin 1 is `0.2 − 0.19973845 ≈ 2.6e-4`; `q = 0.19974` would be
    feasible with the same pipeline), or a Lean lower bound on η. Neither changes the gap conclusion.
 
