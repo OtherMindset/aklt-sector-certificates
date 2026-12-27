@@ -19,10 +19,12 @@ jobs:
     name: Records and constants of the 266 blocks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: Python packages
+        run: pip install python-flint==0.9.0 numpy==2.5.3 mpmath==1.4.1
       - name: verify_blocks.py and check_constants.py
         env:
           CERT_ROOT: ${{ runner.temp }}/certroot
@@ -34,10 +36,10 @@ jobs:
     name: Rebuild exact blocks from the split code
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Python packages
@@ -60,7 +62,7 @@ jobs:
       run:
         working-directory: split-lemma
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -83,8 +85,8 @@ jobs:
       run:
         working-directory: su2-split/checks/round2-T1
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Python packages
