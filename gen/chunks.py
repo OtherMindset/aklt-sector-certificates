@@ -67,7 +67,7 @@ def main():
     d = os.path.join(ROOT, "certs", "Cert", a.name)
     os.makedirs(d, exist_ok=True)
     mod = "Cert.%s" % a.name
-    hdr = "import PDCert.Fast\n\nset_option maxRecDepth 100000\n\nnamespace %s\n\n" % mod
+    hdr = "import PDCert.Fast\n\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace %s\n\n" % mod
     with open(os.path.join(d, "V.lean"), "w") as f:
         f.write(hdr)
         for k in range(K):
@@ -84,7 +84,7 @@ def main():
             f.write("noncomputable def U%d : List Nat :=\n[" % k + ",\n ".join(nl(x) for x in U[lo:hi]) + "]\n\n")
             f.write("end %s\n" % mod)
         with open(os.path.join(d, "C%d.lean" % k), "w") as f:
-            f.write("import %s.V\nimport %s.D%d\n\nset_option maxRecDepth 100000\n\nnamespace %s\n\n" % (mod, mod, k, mod))
+            f.write("import %s.V\nimport %s.D%d\n\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace %s\n\n" % (mod, mod, k, mod))
             if a.scale:
                 f.write("theorem chunk%d : PDCert.Fast.chunkOKS %d %d %d %d %d %d M%d U%d Vseg%d V\n    [%s]\n    [%s] = true := by decide +kernel\n\n"
                         % (k, n, c, w, beta, s2, lo, k, k, k, ", ".join(str(x) for x in S[hi]), ", ".join(str(x) for x in S[lo])))

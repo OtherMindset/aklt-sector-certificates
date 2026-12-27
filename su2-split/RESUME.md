@@ -53,3 +53,19 @@ Progress is in `$CERT_ROOT/orch_blocks.log` and `$CERT_ROOT/orch_blocks.status.j
 - **Time.** Roughly 55 to 105 CPU hours for all 266 blocks. The largest block takes about 2.5 hours.
 
 The handoff `handoff-kagome-lean-blocks-2.md` has the method, the checkers and the measurements.
+
+## Heartbeat limit on the largest chunk statements (27 Dec 2026)
+
+Block t_pp_pp_pp_J3 (order 1,915) failed twice at module C164 with "(deterministic) timeout at
+`isDefEq`, maximum number of heartbeats (200000)": the largest chunk statements outgrew Lean's
+default elaborator limit. `maxHeartbeats` limits only elaboration; it plays no part in the kernel
+check and changes no statement or axiom. With `set_option maxHeartbeats 0`, C164 passes
+(27 s, 5.6 GB, no axioms).
+
+- gen/chunks.py now writes `set_option maxHeartbeats 0` in C and D modules, as the other
+  generators already did.
+- For the two blocks generated before that change (t_pp_pp_pp_J3, t_x_x_x_J3), the option was
+  added after generation by gen/no_heartbeat_limit.py, to every module not yet built (modules with
+  a build marker were left as compiled). Their .sha256 manifests record the patched sources.
+- After the run's last block, rerun the failed block: restart the scheduler as below; it skips
+  blocks whose result is ok and resumes t_pp_pp_pp_J3 from its 331 module markers.
