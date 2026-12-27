@@ -12,12 +12,21 @@ CROSS-CHECK-BRIEF.md, round 2.
 - `exact_compat.py`;
 - `test_split_small_sympy.py` (its SymPy port of #my038scc-fw2fna).
 
-They are pinned by the SHA-256 hashes in `t1-sha256.txt` and kept in the operator's round-2 bundle.
-GPT-6 Astra reported zero residuals as runs of its own. The API kept its code but not its output.
+The three files are in this folder, byte for byte as GPT-6 Astra's sandbox wrote them; `sha256sum -c t1-sha256.txt`
+checks them. Each is the text of one of its stage-1 sandbox calls (calls 2, 3 and 6). The operator's checker recorded
+those calls, as code only, in its bundle file `bundle-checks/kagome-s2-certificate/stage1-code.json`, on the operator's
+machine. The files were obtained by running GPT-6 Astra's own calls, which write them to disk; they were not retyped.
+`test_split_small_sympy.py` is the repository's `su2-split/test_split_small.py` with only its two header comment lines
+and its import line changed: `from exact_compat import ...` in place of `from flint import ...`.
+`exact_compat.py` supplies those operations exactly with SymPy. `test_adjointness.py` loads the port's definitions
+from this folder, rebuilds the local Gram forms independently, and removes only the builder's two weight filters, so
+that it can test all weights. GPT-6 Astra reported zero residuals as runs of its own. The API kept its code but not
+its output.
+
+To rerun: `python3 test_adjointness.py` in this folder (needs SymPy and NumPy; about 20 minutes).
 
 **Who ran it, and when.** The author, Alexander Ross Cohen, on his own Mac, on 27 Dec 2026 at 08:49 EST,
-with Python 3.14.10, SymPy 1.14.0 and NumPy 2.5.5 (`t1-env.txt`). The code was unchanged apart from the folder
-path. This run is by a person, outside both model families: it is not a model-family check, and the
+with Python 3.14.10, SymPy 1.14.0 and NumPy 2.5.5 (`t1-env.txt`). The code was unchanged. This run is by a person, outside both model families: it is not a model-family check, and the
 table's ledger does not count it. A Claude session of the operator's (the author's family) had run the same code
 earlier, with the same results. That run is not recorded here.
 
