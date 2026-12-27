@@ -1,0 +1,49 @@
+Independent Python-integer local Gram rebuild: GL_equal True MH_equal True
+{
+  "kind": "pair",
+  "labels": [
+    "mm",
+    "mm"
+  ],
+  "all_weight_dimension": 405,
+  "zero_weight_dimension": 83,
+  "rho": 24303806599945157935471805878615992517551191040,
+  "B_symmetric": true,
+  "Cz_symmetric": true,
+  "full_slice_B_matches_builder": true,
+  "full_slice_Cz_matches_builder": true,
+  "rho_matches": true,
+  "sl2_maxabs": 0,
+  "B_adjointness_nonzero_entries": 0,
+  "B_adjointness_maxabs": 0,
+  "Cz_adjointness_nonzero_entries": 0,
+  "Cz_adjointness_maxabs": 0,
+  "physical_C_adjointness_maxabs": "0",
+  "B_wrong_weight_maxabs": 0,
+  "Cz_wrong_weight_maxabs": 0
+}
+{
+  "kind": "triple",
+  "labels": [
+    "mm",
+    "mm",
+    "mm"
+  ],
+  "all_weight_dimension": 405,
+  "zero_weight_dimension": 83,
+  "rho": 24303806599945157935471805878615992517551191040,
+  "B_symmetric": true,
+  "Cz_symmetric": true,
+  "full_slice_B_matches_builder": true,
+  "full_slice_Cz_matches_builder": true,
+  "rho_matches": true,
+  "sl2_maxabs": 0,
+  "B_adjointness_nonzero_entries": 0,
+  "B_adjointness_maxabs": 0,
+  "Cz_adjointness_nonzero_entries": 0,
+  "Cz_adjointness_maxabs": 0,
+  "physical_C_adjointness_maxabs": "0",
+  "B_wrong_weight_maxabs": 0,
+  "Cz_wrong_weight_maxabs": 0
+}
+T1 PASS
