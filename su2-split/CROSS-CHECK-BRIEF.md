@@ -57,12 +57,16 @@ is the author's family; task C asks you to check the statements' meaning yoursel
 Two more checks, both **unsure**, from a bundle of the files at 5a9be19 given in stages, with two computations:
 - **#my5vtbc9-i3oclf on P1** (rest of the derivation in #my5vtdyl-dwh0sh; computation #my5vtr1k-mqcy48): the
   reduction lemma rederived, and its hypothesis, the adjointness of e and f, proved for every sector the builder makes
-  (B and C are pullbacks of invariant tensor forms through intertwiners), with exact zero residuals on two sectors of
-  dimension 405. An exact SymPy port of #my038scc-fw2fna reproduced its output. A (B) finding: P1's displayed per-block
+  (B and C are pullbacks of invariant tensor forms through intertwiners). It wrote an exact adjointness test (T1) and an
+  exact SymPy port of #my038scc-fw2fna, and reports zero residuals on two sectors of dimension 405 and the matching
+  output as its own runs; the API kept the code, not the output. **The only recorded run of that code is by a Claude
+  session in the operator's workspace (the author's family)**: unchanged code, zero residuals, matching output. A run of
+  T1 outside the Anthropic family is still to come. A (B) finding: P1's displayed per-block
   line writes C for both the physical form and its integer numerator Ĉ = ρC; the null equation is (ρB − Ĉ)Z = 0 and the
   lift test qB − Ĉ/ρ + YYᵀ ≻ 0. The code keeps the scales apart. Also: the strict lift test gives the strict spectral
   condition (all other eigenvalues < q); P1's "iff" with "≤ q" should read "if".
-  **Still open: A4, the other three exact validations ((mm,mm)|mm, mp-mp, mm-x).**
+  **Still open: a recorded run of T1 outside the Anthropic family; A4, the other three exact validations
+  ((mm,mm)|mm, mp-mp, mm-x).**
 - **#my5vti8z-ojqe59 on P2** (rest in #my5vtlis-wiho1c; computation #my5vtv4z-4y94jo): C1-C4 hold for the six
   sample readbacks (exact thresholds, independence, PosDefZ with symmetry gives real positive definiteness). C5 unsure
   (only six readbacks seen; the readbacks never print Mat_posDef, whose axioms are in the records and show through
