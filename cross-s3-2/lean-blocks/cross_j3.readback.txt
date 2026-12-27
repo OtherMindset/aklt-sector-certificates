@@ -1,0 +1,26 @@
+Readback of block cross_j3 (cross lattice 4.6.12, spin 3/2; SU(2) spin J = 3; q = 1/5): n = 308, k = 7. Statements as Lean 4.35.0 elaborated them.
+
+Cert.cross_j3.sector_statement : ∃ Y,
+  PDCert.PosDefZ
+    (fun i j =>
+      70368744177664 * PDCert.SoundS.symOf Cert.cross_j3.Bz i j -
+          351843720888320 * PDCert.SoundS.symOf Cert.cross_j3.Cz i j +
+        5 * PDCert.sumTo (fun l => Y i l * Y j l) 7)
+    308
+'Cert.cross_j3.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.cross_j3.B_posDef : PDCert.PosDefZ (PDCert.SoundS.symOf Cert.cross_j3.Bz) 308
+'Cert.cross_j3.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.cross_j3.null_statement : (∀ (i : Nat),
+    i < 308 →
+      ∀ (m : Nat),
+        m < 7 →
+          PDCert.sumTo
+              (fun j =>
+                PDCert.NullP.vval j m Cert.cross_j3.nvE *
+                  (1 * PDCert.SoundS.symOf Cert.cross_j3.Bz i j - PDCert.SoundS.symOf Cert.cross_j3.Cz i j))
+              308 =
+            0) ∧
+  ∀ (c : Nat → Int),
+    (∀ (i : Nat), i < 308 → PDCert.sumTo (fun l => c l * PDCert.NullP.vval i l Cert.cross_j3.nvE) 7 = 0) →
+      ∀ (l : Nat), l < 7 → c l = 0
+'Cert.cross_j3.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
