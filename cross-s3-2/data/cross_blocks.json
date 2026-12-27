@@ -1,0 +1,169 @@
+{
+ "q": [
+  1,
+  5
+ ],
+ "code_sha256": "c9060a247fc78547ed191aac359c528a0327b4ee26bba2f066b6b54ea87ca8bf",
+ "max_GL": 25768,
+ "max_GC": 138,
+ "su2": {
+  "Gb": true,
+  "Gbp": true,
+  "X": true
+ },
+ "hw_dims": [
+  132,
+  297,
+  275,
+  154,
+  54,
+  11,
+  1
+ ],
+ "blocks": {
+  "cross_j0": {
+   "name": "cross_j0",
+   "J": 0,
+   "h": 132,
+   "n": 264,
+   "k": 14,
+   "gcd_removed": 384,
+   "Bz_bits": 36,
+   "Cz_bits": 35,
+   "M_bits": 82,
+   "scaleJ": -22,
+   "float_mu_below_1": [
+    0.19711588974533814,
+    0.1970372946308386,
+    0.19679308970379356
+   ],
+   "seconds": 3.8,
+   "sha256_cross_j0_M.json": "f76eda48da53052961d93320a442055a16757a3eb44d0e3640b445270bee1d9a",
+   "sha256_cross_j0_link.json": "563c8acda22678d43f4b8112c0689e4af6e0fd7b4da3fbac6b1a3c542d4f459a"
+  },
+  "cross_j1": {
+   "name": "cross_j1",
+   "J": 1,
+   "h": 297,
+   "n": 594,
+   "k": 28,
+   "gcd_removed": 320,
+   "Bz_bits": 35,
+   "Cz_bits": 33,
+   "M_bits": 82,
+   "scaleJ": -23,
+   "float_mu_below_1": [
+    0.1997384499691271,
+    0.19620230959271573,
+    0.19598822779890487
+   ],
+   "seconds": 4.2,
+   "sha256_cross_j1_M.json": "ac2fe7db10a59101bb81405c00bf676d422fe6b7d72656a40dab0944ce3797d2",
+   "sha256_cross_j1_link.json": "8523ea93b4eaaf3123a4ca854ddc5d69a77a42b8adf2eef761306c685db8a2f0"
+  },
+  "cross_j2": {
+   "name": "cross_j2",
+   "J": 2,
+   "h": 275,
+   "n": 550,
+   "k": 20,
+   "gcd_removed": 32,
+   "Bz_bits": 37,
+   "Cz_bits": 35,
+   "M_bits": 82,
+   "scaleJ": -22,
+   "float_mu_below_1": [
+    0.19807621157062022,
+    0.19407770614126293,
+    0.19398921134611125
+   ],
+   "seconds": 2.5,
+   "sha256_cross_j2_M.json": "442233fda82db7d16a08a1d17628698537ccff0cb5586373c0461c4262b91a5d",
+   "sha256_cross_j2_link.json": "aecf0e08f05eb97d33b0b72bed845c4bba38e4030af2f5396ce7037102f64e54"
+  },
+  "cross_j3": {
+   "name": "cross_j3",
+   "J": 3,
+   "h": 154,
+   "n": 308,
+   "k": 7,
+   "gcd_removed": 32,
+   "Bz_bits": 35,
+   "Cz_bits": 33,
+   "M_bits": 82,
+   "scaleJ": -23,
+   "float_mu_below_1": [
+    0.19516306700819577,
+    0.18930444920333112,
+    0.18817140361981058
+   ],
+   "seconds": 0.7,
+   "sha256_cross_j3_M.json": "6955c6ac7afc4e0da98f54c013955a9b8a1f13a824c850b5a80c00df2f621474",
+   "sha256_cross_j3_link.json": "5813897918c48c9c5b02c9297ae26cbeda9b65080dd6f0bd61866af0585d625b"
+  },
+  "cross_j4": {
+   "name": "cross_j4",
+   "J": 4,
+   "h": 54,
+   "n": 108,
+   "k": 1,
+   "gcd_removed": 32,
+   "Bz_bits": 34,
+   "Cz_bits": 32,
+   "M_bits": 83,
+   "scaleJ": -24,
+   "float_mu_below_1": [
+    0.18839851721512252,
+    0.17854593674038402,
+    0.17824165943017742
+   ],
+   "seconds": 0.1,
+   "sha256_cross_j4_M.json": "25e30b74e478945c6ee17111afbd30e905d348994842ff19cedef090831ccf53",
+   "sha256_cross_j4_link.json": "599af55c30d4e0c692b9442f5ad21d7e2258f446c17d16bdda7d1ba3af6f838d"
+  },
+  "cross_j5": {
+   "name": "cross_j5",
+   "J": 5,
+   "h": 11,
+   "n": 22,
+   "k": 0,
+   "gcd_removed": 32,
+   "Bz_bits": 32,
+   "Cz_bits": 28,
+   "M_bits": 32,
+   "scaleJ": 0,
+   "float_mu_below_1": [
+    0.17244962939349928,
+    0.04996885326739584,
+    0.013862463724068476
+   ],
+   "seconds": 0.0,
+   "sha256_cross_j5_M.json": "dd7b2a6b57ce49bbb176c487a637e3708947e2146e0aa8bbc98b2d3777024c46",
+   "sha256_cross_j5_link.json": "540e0519610eeac1211d40498ca505b27fcc97cfe8ef72caac7297d5421d1112"
+  },
+  "cross_j6": {
+   "name": "cross_j6",
+   "J": 6,
+   "h": 1,
+   "n": 2,
+   "k": 0,
+   "gcd_removed": 152192,
+   "Bz_bits": 18,
+   "Cz_bits": 12,
+   "M_bits": 18,
+   "scaleJ": 0,
+   "float_mu_below_1": [
+    0.011793938371960385,
+    -0.011793938371960385
+   ],
+   "seconds": 0.0,
+   "sha256_cross_j6_M.json": "cb4c3b474e78b7a9e9b12d88f3acd00b694bfe0341bb4f7a3327a152c0776f85",
+   "sha256_cross_j6_link.json": "8da4b68e68331d38b670330d8566e0c38ee8544c148673ae29306118b037e956"
+  }
+ },
+ "sum_2J1_k": 256,
+ "float_eta": [
+  0.1997384499691271,
+  "cross_j1"
+ ]
+}
