@@ -1,0 +1,11 @@
+Readback of block cross_j6 (cross lattice 4.6.12, spin 3/2; SU(2) spin J = 6; q = 1/5): n = 2, k = 0. Statements as Lean 4.35.0 elaborated them.
+
+Cert.cross_j6.sector_statement : ∃ Y,
+  PDCert.PosDefZ
+    (fun i j =>
+      1 * PDCert.SoundS.symOf Cert.cross_j6.Bz i j - 5 * PDCert.SoundS.symOf Cert.cross_j6.Cz i j +
+        5 * PDCert.sumTo (fun l => Y i l * Y j l) 0)
+    2
+'Cert.cross_j6.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cert.cross_j6.B_posDef : PDCert.PosDefZ (PDCert.SoundS.symOf Cert.cross_j6.Bz) 2
+'Cert.cross_j6.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
