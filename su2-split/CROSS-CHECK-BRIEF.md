@@ -65,8 +65,9 @@ Two more checks, both **unsure**, from a bundle of the files at 5a9be19 given in
   line writes C for both the physical form and its integer numerator Ĉ = ρC; the null equation is (ρB − Ĉ)Z = 0 and the
   lift test qB − Ĉ/ρ + YYᵀ ≻ 0. The code keeps the scales apart. Also: the strict lift test gives the strict spectral
   condition (all other eigenvalues < q); P1's "iff" with "≤ q" should read "if".
-  **Still open: a recorded run of T1 outside the Anthropic family; A4, the other three exact validations
-  ((mm,mm)|mm, mp-mp, mm-x).**
+  **T1 has since been run by the author himself, outside both model families (unchanged code, T1 PASS, zero
+  residuals; `su2-split/checks/round2-T1/`).** The ledger counts no person's run, so a model-family rerun with
+  recorded output is still wanted. **Still open: A4, the other three exact validations ((mm,mm)|mm, mp-mp, mm-x).**
 - **#my5vti8z-ojqe59 on P2** (rest in #my5vtlis-wiho1c; computation #my5vtv4z-4y94jo): C1-C4 hold for the six
   sample readbacks (exact thresholds, independence, PosDefZ with symmetry gives real positive definiteness). C5 unsure
   (only six readbacks seen; the readbacks never print Mat_posDef, whose axioms are in the records and show through
