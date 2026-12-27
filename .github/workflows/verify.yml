@@ -1,0 +1,96 @@
+name: verify
+
+# Re-checks the route-S records on every push: the records and constants of all 266 spin blocks,
+# a rebuild of three exact (k = 0) blocks from the split code at their recorded commits (data, Lean
+# sources and, for two of them, the Lean build and readback), and the Lean/Mathlib proof of the
+# splitting lemma. GPT-6 Astra's adjointness test T1 runs on request (about 20 minutes).
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      t1:
+        description: "Also run GPT-6 Astra's adjointness test T1 (about 20 minutes)"
+        type: boolean
+        default: false
+
+jobs:
+  records:
+    name: Records and constants of the 266 blocks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: verify_blocks.py and check_constants.py
+        env:
+          CERT_ROOT: ${{ runner.temp }}/certroot
+        run: |
+          python3 gen/verify_blocks.py
+          python3 gen/check_constants.py
+
+  blocks:
+    name: Rebuild exact blocks from the split code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Python packages
+        run: pip install python-flint==0.9.0 numpy==2.5.3 mpmath==1.4.1
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: s_x_pp_J9 (pair, order 5) - data, sources, Lean build, readback
+        run: python3 gen/ci_block.py s_x_pp_J9 --lean
+      - name: t_pm_pm_mp_J10 (triple, order 1) - data, sources, Lean build, readback
+        run: python3 gen/ci_block.py t_pm_pm_mp_J10 --lean
+      - name: t_mm_x_pp_J10 (triple) - data and sources
+        run: python3 gen/ci_block.py t_mm_x_pp_J10
+
+  split-lemma:
+    name: Splitting lemma (Lean 4 + Mathlib)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: split-lemma
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build
+      - name: Axioms
+        run: |
+          lake env lean Axioms.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axioms.txt)" = 6
+          ! grep -q sorryAx axioms.txt
+
+  t1:
+    name: GPT-6 Astra's adjointness test T1
+    if: github.event_name == 'workflow_dispatch' && inputs.t1
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: su2-split/checks/round2-T1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Python packages
+        run: pip install sympy==1.14.0 numpy==2.5.3
+      - name: Run T1 (unchanged code)
+        run: |
+          sha256sum -c t1-sha256.txt
+          python3 test_adjointness.py | tee ci-output.txt
+          grep -q "T1 PASS" ci-output.txt
