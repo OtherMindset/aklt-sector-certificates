@@ -16,8 +16,9 @@ split between what is kernel-checked and what is not.
   `gen/rebuild_cross.py` recompiles them from a clone.
 - `gen/test_cross.py`: a 40-second Python test (rebuilds the blocks, matches the hashes of the Lean data, `k_J`,
   float η = 0.1997384500 in spin 1, all blocks below 1/5).
-- Long Table, aklt-gaps, item cross-s3/2: summaries #my5xlt7d-64b53l (start), #my5y1yg3-cz1h4j (5 of 7 blocks), and
-  the attempt with the final statement (see the table). The ledger was not changed.
+- Long Table, aklt-gaps, item cross-s3/2: summaries #my5xlt7d-64b53l (start), #my5y1yg3-cz1h4j (5 of 7 blocks), the
+  attempt #my5z5sfd-0idvuy (what is kernel-checked and what is not; links pinned to commit 8d857f7d; its test is
+  gen/test_cross.py, queued for the sandboxed runner when posted), and a closing summary. The ledger was not changed.
 
 ## Open, in order of value
 
