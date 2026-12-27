@@ -1,0 +1,50 @@
+{
+ "block": "cross_j0",
+ "item": "cross-s3/2",
+ "lattice": "cross 4.6.12, spin 3/2",
+ "spin": 0,
+ "n": 264,
+ "k": 14,
+ "q": "1/5",
+ "code_commit": "c73645fe9f063b495e03dcc53341bbf0d783ae9a",
+ "started": "2026-12-27T09:22:14-0500",
+ "dump_sha256": {
+  "cross_j0_M.json": "f76eda48da53052961d93320a442055a16757a3eb44d0e3640b445270bee1d9a",
+  "cross_j0_link.json": "563c8acda22678d43f4b8112c0689e4af6e0fd7b4da3fbac6b1a3c542d4f459a"
+ },
+ "ok": true,
+ "modules": 56,
+ "lean_source_bytes": 8395260,
+ "build_seconds": 175.2,
+ "peak_mb": 1385,
+ "wall_seconds": 177.4,
+ "axioms": {
+  "Mat_posDef": "'Cert.cross_j0.Mat_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "sector_statement": "'Cert.cross_j0.sector_statement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "B_posDef": "'Cert.cross_j0.B_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "null_statement": "'Cert.cross_j0.null_statement' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ },
+ "finished": "2026-12-27T09:25:11-0500",
+ "slowest": [
+  [
+   "NS0",
+   20.68
+  ],
+  [
+   "NK1",
+   19.37
+  ],
+  [
+   "NV",
+   10.47
+  ],
+  [
+   "NT0",
+   10.4
+  ],
+  [
+   "L5",
+   6.88
+  ]
+ ]
+}
