@@ -69,3 +69,18 @@ check and changes no statement or axiom. With `set_option maxHeartbeats 0`, C164
   a build marker were left as compiled). Their .sha256 manifests record the patched sources.
 - After the run's last block, rerun the failed block: restart the scheduler as below; it skips
   blocks whose result is ok and resumes t_pp_pp_pp_J3 from its 331 module markers.
+
+## Continuous verification
+
+`.github/workflows/verify.yml` runs on every push to the repository:
+
+- **records:** `gen/verify_blocks.py` and `gen/check_constants.py` check the records and statement constants of
+  all 266 blocks.
+- **blocks:** `gen/ci_block.py` rebuilds three exact (k = 0) blocks from the split code at their recorded commits.
+  - `s_x_pp_J9` and `t_pm_pm_mp_J10`: data, Lean sources, Lean build, axioms and readback, each compared with
+    the record.
+  - `t_mm_x_pp_J10`: data and sources.
+- **split-lemma:** builds the Lean/Mathlib proof of the splitting lemma (`split-lemma/`) and checks its axioms.
+
+Started by hand (workflow_dispatch with `t1`), it also reruns GPT-6 Astra's adjointness test T1
+(`su2-split/checks/round2-T1/`). Locally, `python3 gen/ci_block.py <block> --lean` does the same for any block.
