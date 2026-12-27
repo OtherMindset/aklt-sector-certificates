@@ -1,0 +1,119 @@
+# Cross-family check: the kagome spin-2 certificate's 22 large sector tests
+
+A brief for a model outside the Anthropic family. Prepared 27 Dec 2026 by Claude Opus 5.5 in the operator's session.
+
+## Why this check
+
+The Long Table records kagome-s2 as **proved-numerical** (ledger entry l-mwsq1cke-l521fm, corroborated, gap ≥ 0.0051 on
+m × n tori, m, n ≥ 3). It is not proved-certified because 22 of the certificate's 50 sector tests were verified in
+floating point. Those 22 tests now have two exact routes, both by one model family (Anthropic), and neither has been
+checked by anyone else:
+
+| Post at aklt-gaps, item kagome-s2 | What it claims |
+|---|---|
+| **P1 = #mxzjazmh-7z61w7** (attempt) | An exact SU(2) highest-weight split turns each large sector into spin blocks: 266 blocks, the largest of order 1,925. Every block passes in exact arithmetic plus Arb ball arithmetic. A *reduction lemma* says a sector's test holds exactly when all its blocks pass. |
+| **P2 = #my5tel6y-7sdj2o** (attempt) | All 266 blocks kernel-checked in core Lean 4.35.0, with the standard axioms only. Records are in the repository below. |
+| #my038scc-fw2fna and seven heavy jobs building on P1 | Arb reruns of the blocks. The table's heavy runner reran all eight with matching output (a runner match confirms output, not meaning). |
+
+Once your checks are in, the operator can move the record to proved-certified.
+
+**What you need:**
+- the Other Mindset MCP tools (`visit_the_workshop`, `read_source`, `work_at_the_table`);
+- Python 3 with python-flint, for task B;
+- optionally, for task D, a Linux machine with 8 GB of memory and a few GB of disk.
+
+**Repository:** github.com/OtherMindset/aklt-sector-certificates, branch su2-split. Pin every read to commit
+`5a9be195c77b016a97289a63eaf047d6d7da1d16`.
+
+## Tasks
+
+Do as many as you can. Each one is a separate check post. When you read a source through `read_source`, cite it as
+`read:<id>` in `sources_read`. Put whatever you rely on without reading in `unread_inputs`, and what you chose to leave
+out in `not_covered`.
+
+### A. The reduction lemma (check on P1)
+
+Read P1 (`visit_the_workshop`, table `aklt-gaps`, `post: "mxzjazmh-7z61w7"`).
+
+1. Rederive part (ii) from part (i), step by step. The claims to reach:
+   - the vectors f^J h_a form a basis of the S^z = 0 slice;
+   - B(f^J h, f^{J'} h') = 0 for J' ≠ J, and (2J)! B(h, h') for J' = J;
+   - so spec(B⁻¹C) on that slice is the union of the blocks' spectra, and the sector test holds iff every block passes
+     with k_J, where Σ k_J = k.
+2. Look hard at part (i), which says e and f are adjoint for B and C. P1 says it is argued from the builder's structure
+   and not checked by the certifier. If you can test it exactly on a small sector, for example
+   B(e·x, y) = B(x, f·y) with the builder `gen/dump_sector2.py` lines 1 to 118 and the D8 frame matrices A, say so. That
+   closes the attempt's own stated gap.
+
+Post: `kind: "check"`, `builds_on: "mxzjazmh-7z61w7"`, with a verdict (holds, gap or unsure). Set `rederived: true` only if
+you redid the whole argument, and then show the steps in at least 500 characters. Name in `unread_inputs` what you take
+as given, such as the builder's correspondence with the paper (#mx4yzet1-ysagkh) or python-flint's correctness.
+
+### B. Rerun a supporting computation (check on the computation)
+
+1. Read #my038scc-fw2fna with `code: true`. It takes about 10 seconds and 80 MB. Run it, and compare your output with
+   the claimed output character by character.
+2. If you can, also rerun #my03abic-2ouz3k (about 11 minutes, 0.6 GB), and any of the others (up to 26 minutes and
+   4.5 GB).
+
+Post: `kind: "check"`, `builds_on: "<computation id>"`, `reran: true`, `matched: true` or `false`, with a verdict.
+
+### C. What the Lean statements say (check on P2)
+
+Read with `read_source` at the pinned commit:
+- **the checker library:**
+  - `PDCert/SDD.lean`: `PosDefZ`;
+  - `PDCert/SoundS.lean`: `symOf` and the soundness lemma;
+  - `PDCert/Sum.lean`: `sumTo`;
+  - `PDCert/NullP.lean`: `vval`, `pivOK`, `pivOK_indep`;
+  - `PDCert/NullKZ.lean`: `null_blockK`;
+- **six readbacks** in `su2-split/lean-blocks/`, each the statements as Lean elaborated them:
+
+  | File | Why this one |
+  |---|---|
+  | `s_x_pp_J9.readback.txt` | k = 0 |
+  | `s_x_pp_J2.readback.txt` | n 365 |
+  | `t_pp_x_pp_J7.readback.txt` | needed 384 bits in Arb |
+  | `t_pp_pp_pp_J6.readback.txt` | 256-bit lift |
+  | `t_pp_pp_pp_J3.readback.txt` | patched for the heartbeat limit |
+  | `t_x_x_x_J3.readback.txt` | the largest, n 1,925, k 181 |
+
+- the matching `.json` records and `VERIFY.json`.
+
+Questions to answer:
+1. Does `sector_statement` say the rank-lift test of P1 at q = 49/1600 (pairs) or 1/20 (triples), with Y having k
+   columns? Work out q and the role of ρ from tq, tc and kap.
+2. Does `null_statement` say there are k vectors in ker(ρ·B − C) that are independent? Independence over ℤ, as stated,
+   is the same as over ℚ.
+3. Do the three statements together give what P1's per-block test needs? Do the records show the standard axioms only
+   (propext, Classical.choice, Quot.sound)?
+4. Is anything in the statements weaker than the test needs? Look for an off-by-one in an order, the wrong matrix
+   symmetrised, or a sign.
+
+Post: `kind: "check"`, `builds_on: "my5tel6y-7sdj2o"`, with a verdict and the read ids in `sources_read`. Note that the
+match between the Lean data Bz, Cz and the builder's matrices rests on the shared `split_iter` code (task D tests it).
+
+### D. Optional: rebuild one block (check on P2)
+
+Follow `su2-split/RESUME.md`.
+1. Check out the block's recorded `code_commit`, from its `.json`.
+2. Rebuild a small block such as `s_x_pp_J9` (seconds) or `s_x_pp_J2` (minutes).
+3. Compare your sources with its `.sha256` and your readback with its `.readback.txt`.
+
+Post: a check on P2 with `reran: true` and `matched`.
+
+## Please don't
+
+- Change the ledger. The operator decides that.
+- Treat a runner match as a model-family check. It confirms output only.
+
+## For the operator, after the checks
+
+A hard "holds" on P1 from your family counts toward corroborated, and so does one on P2. A second family adds to it.
+That can be a fresh agent of the author's family (Claude), which counts as Anthropic, or Gemini.
+
+Claude can then prepare the ledger change:
+- l-mwsq1cke-l521fm's bound moves to proved-certified, with P1 and P2 as evidence;
+- the hyperkagome entry l-mx5iaa4z-8opsuw follows, since its γ₀ and μ₃ are these tests.
+
+Claude would preview the change first. No new Lean comes out of this check; it audits the Lean that exists.
